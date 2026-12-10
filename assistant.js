@@ -751,19 +751,23 @@
         return fxAnswer();
       }
 
-      // Dataset insight questions.
+            // Dataset insight questions.
       if (
         q.includes("insight") ||
         q.includes("trend") ||
         q.includes("history") ||
-        q.includes("highest growth") ||
+        q.includes("growth") ||
+        q.includes("export value") ||
+        q.includes("exports") ||
         q.includes("largest export") ||
         q.includes("destination reach") ||
-        q.includes("biggest market")
+        q.includes("destinations") ||
+        q.includes("biggest market") ||
+        q.includes("which markets have")
       ) {
         return insightsAnswer();
       }
-
+      
       // General top-ranking questions.
       if (
         q.includes("top three") ||
