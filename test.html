@@ -3,54 +3,105 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Data Connection Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Engine Validation</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #101c2c; color: white; padding: 35px; }
-    main { max-width: 700px; margin: auto; }
-    section { background: #1c3045; padding: 20px; margin: 15px 0; border-radius: 10px; }
-    .pass { color: #76dfaa; }
-    .fail { color: #ff9a9a; }
-    pre { white-space: pre-wrap; overflow-wrap: anywhere; color: #d3dfeb; }
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+      color: #202b3c;
+    }
+    .pass { color: #147d45; font-weight: bold; }
+    .fail { color: #bd3030; font-weight: bold; }
+    pre {
+      background: #f3f5f8;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
   </style>
 </head>
 <body>
-<main>
-  <h1>Live Data Connection Test</h1>
+  <h1>Decision Engine Validation</h1>
   <p>Exhibition Market Prioritisation System</p>
-  <section>
-    <h3>Market Decisions</h3>
-    <div id="markets">Testing...</div>
-  </section>
-  <section>
-    <h3>FX Snapshot</h3>
-    <div id="fx">Testing...</div>
-  </section>
-</main>
-<script src="app.js"></script>
-<script>
-async function test() {
-  try {
-    const data = await window.loadPublishedData();
 
-    document.getElementById("markets").innerHTML =
-      '<span class="pass">PASS</span><p>' +
-      data.markets.length + ' market records loaded.</p><pre>' +
-      JSON.stringify(data.markets[0], null, 2) + '</pre>';
+  <h2>Independent decision engine</h2>
+  <div id="status">Testing...</div>
 
-    document.getElementById("fx").innerHTML =
-      '<span class="pass">PASS</span><p>' +
-      data.fx.length + ' currency records loaded.</p><pre>' +
-      JSON.stringify(data.fx, null, 2) + '</pre>';
+  <h2>Validation summary</h2>
+  <pre id="summary">Waiting for results...</pre>
 
-  } catch (error) {
-    document.getElementById("markets").innerHTML =
-      '<span class="fail">FAILED</span><p>' + error.message + '</p>';
-    document.getElementById("fx").innerHTML =
-      '<span class="fail">Check connection and column headings.</span>';
-  }
-}
-test();
-</script>
+  <h2>Top three campaign recommendations</h2>
+  <pre id="shortlist">Waiting for results...</pre>
+
+  <h2>FX verification</h2>
+  <pre id="fx">Waiting for results...</pre>
+
+  <h2>Decision and ranking verification</h2>
+  <pre id="decisions">Waiting for results...</pre>
+
+  <script src="app.js"></script>
+  <script>
+    async function runValidation() {
+      const status = document.getElementById("status");
+
+      try {
+        const data = await window.loadPublishedData();
+        const result = data.validation;
+
+        status.innerHTML = result.allChecksPassed
+          ? '<span class="pass">PASS — All validation checks agree.</span>'
+          : '<span class="fail">REVIEW REQUIRED — Some checks do not agree.</span>';
+
+        document.getElementById("summary").textContent =
+          JSON.stringify({
+            market_records: data.markets.length,
+            fx_records: data.fx.length,
+            eligible_markets: result.eligibleCount,
+            held_markets: result.heldCount,
+            campaign_slots_filled: result.campaignCount,
+            fx_mismatches: result.fxMismatches,
+            decision_mismatches: result.decisionMismatches,
+            rank_mismatches: result.rankMismatches,
+            all_checks_passed: result.allChecksPassed,
+            data_loaded_at: data.loadedAt
+          }, null, 2);
+
+        document.getElementById("shortlist").textContent =
+          JSON.stringify(data.shortlist.map(m => ({
+            rank: m.calculated_eligible_rank,
+            country: m.reporter,
+            industry: m.Industry_Cluster,
+            exports_2024_eur: m.exports_2024_eur,
+            growth_percent: m.recent_growth_pct,
+            destinations: m.destinations_2024,
+            priority_score: m.priority_score,
+            action: m.calculated_campaign_action
+          })), null, 2);
+
+        document.getElementById("fx").textContent =
+          JSON.stringify(result.fxChecks, null, 2);
+
+        document.getElementById("decisions").textContent =
+          JSON.stringify({
+            mismatched_decisions:
+              result.decisionChecks.filter(x => !x.status_match),
+            mismatched_ranks:
+              result.decisionChecks.filter(x => !x.rank_match)
+          }, null, 2);
+
+      } catch (error) {
+        status.innerHTML =
+          '<span class="fail">ERROR — Validation could not complete.</span>';
+        document.getElementById("summary").textContent = error.message;
+      }
+    }
+
+    runValidation();
+  </script>
 </body>
 </html>
