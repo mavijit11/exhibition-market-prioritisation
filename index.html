@@ -28,7 +28,6 @@
   --amber:#a16c24;
   --red:#a64e43;
   --shadow:0 12px 35px rgba(17,31,48,.07);
-  --radius:5px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -58,10 +57,7 @@ button{cursor:pointer}
   color:var(--gold);margin-top:7px;font-weight:600;
 }
 .nav-links{display:flex;align-items:center;gap:27px;flex-wrap:wrap}
-.nav-links a{
-  color:#d5dde5;font-size:12px;font-weight:600;
-  transition:color .2s;
-}
+.nav-links a{color:#d5dde5;font-size:12px;font-weight:600;transition:color .2s}
 .nav-links a:hover{color:var(--gold-light)}
 .nav-mark{
   font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
@@ -95,29 +91,22 @@ button{cursor:pointer}
   letter-spacing:-1.5px;margin:27px 0 23px;max-width:850px;
 }
 .hero h1 em{font-style:normal;color:var(--gold-light)}
-.hero-copy{
-  color:#c8d2dc;max-width:690px;font-size:17px;line-height:1.9;
-}
+.hero-copy{color:#c8d2dc;max-width:690px;font-size:17px;line-height:1.9}
 .hero-meta{
   display:flex;gap:35px;flex-wrap:wrap;margin-top:45px;
   padding-top:22px;border-top:1px solid rgba(255,255,255,.17);
 }
 .hero-meta div{font-size:11px;color:#b9c5d0;letter-spacing:.5px}
-.hero-meta strong{
-  display:block;color:white;font-size:13px;margin-bottom:6px;
-}
+.hero-meta strong{display:block;color:white;font-size:13px;margin-bottom:6px}
 
 /* General sections */
 section{padding:78px 0}
 .section-head{margin-bottom:30px}
 .section-head h2{
   font-family:'Playfair Display',serif;font-size:clamp(32px,3.8vw,46px);
-  font-weight:500;color:var(--navy);margin:12px 0 13px;
-  letter-spacing:-.5px;
+  font-weight:500;color:var(--navy);margin:12px 0 13px;letter-spacing:-.5px;
 }
-.section-intro{
-  max-width:820px;color:var(--muted);font-size:15px;line-height:1.85;
-}
+.section-intro{max-width:820px;color:var(--muted);font-size:15px;line-height:1.85}
 .section-line{height:1px;background:var(--line);margin:0}
 .toolbar{
   display:flex;justify-content:space-between;align-items:flex-end;
@@ -126,41 +115,27 @@ section{padding:78px 0}
 .btn{
   background:var(--gold);color:var(--navy);border:0;
   padding:14px 21px;font-size:11px;font-weight:800;
-  letter-spacing:1.2px;text-transform:uppercase;
-  transition:background .2s,transform .2s;
+  letter-spacing:1.2px;text-transform:uppercase;transition:.2s;
 }
 .btn:hover{background:#d7ba87;transform:translateY(-1px)}
 .btn:disabled{opacity:.5;cursor:wait;transform:none}
 .status{font-size:12px;color:var(--muted);margin-top:12px}
-.dot{
-  display:inline-block;width:8px;height:8px;border-radius:50%;
-  background:#c58b3b;margin-right:9px;
-}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c58b3b;margin-right:9px}
 .dot.good{background:#32966a}
 .dot.bad{background:#b34e48}
 
 /* Overview metrics */
-.kpis{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:17px;margin:35px 0;
-}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin:35px 0}
 .kpi{
-  background:var(--paper);padding:26px 25px;
-  border:1px solid var(--line);box-shadow:var(--shadow);
-  min-height:150px;position:relative;
+  background:var(--paper);padding:26px 25px;border:1px solid var(--line);
+  box-shadow:var(--shadow);min-height:150px;position:relative;
 }
-.kpi:before{
-  content:"";position:absolute;left:0;top:0;bottom:0;
-  width:3px;background:var(--gold);
-}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
 .kpi-label{
   font-size:11px;color:var(--muted);letter-spacing:1.2px;
   text-transform:uppercase;font-weight:700;
 }
-.kpi-value{
-  font-family:'Playfair Display',serif;font-size:43px;
-  color:var(--navy);margin:13px 0 5px;
-}
+.kpi-value{font-family:'Playfair Display',serif;font-size:43px;color:var(--navy);margin:13px 0 5px}
 .kpi-note{font-size:12px;color:var(--muted)}
 
 /* Panels */
@@ -172,10 +147,7 @@ section{padding:78px 0}
   display:flex;justify-content:space-between;align-items:flex-start;
   gap:18px;flex-wrap:wrap;margin-bottom:17px;
 }
-.panel h3{
-  font-family:'Playfair Display',serif;font-weight:600;
-  font-size:23px;color:var(--navy);margin:0;
-}
+.panel h3{font-family:'Playfair Display',serif;font-weight:600;font-size:23px;color:var(--navy);margin:0}
 .panel-subtitle{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.6}
 .pill{
   display:inline-flex;align-items:center;white-space:nowrap;
@@ -189,14 +161,11 @@ section{padding:78px 0}
 .table-wrap{overflow-x:auto;margin-top:17px}
 table{width:100%;border-collapse:collapse;min-width:850px}
 th{
-  text-align:left;padding:15px 13px;background:#f1eee7;
-  color:#586777;font-size:10px;text-transform:uppercase;
-  letter-spacing:1px;white-space:nowrap;font-weight:800;
+  text-align:left;padding:15px 13px;background:#f1eee7;color:#586777;
+  font-size:10px;text-transform:uppercase;letter-spacing:1px;
+  white-space:nowrap;font-weight:800;
 }
-td{
-  padding:16px 13px;border-bottom:1px solid #ece8df;
-  font-size:13px;line-height:1.55;vertical-align:middle;
-}
+td{padding:16px 13px;border-bottom:1px solid #ece8df;font-size:13px;line-height:1.55;vertical-align:middle}
 tbody tr:hover{background:#faf8f2}
 td strong{color:var(--navy)}
 .table-country{font-weight:800;color:var(--navy)}
@@ -207,14 +176,10 @@ td strong{color:var(--navy)}
 }
 .tag.hold{background:#f7eee4;color:var(--amber)}
 .tag.reserve{background:#edf0f3;color:#526477}
-.filters{
-  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
-  gap:12px;margin:22px 0;
-}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin:22px 0}
 .filters input,.filters select,.detail-select{
   width:100%;min-height:48px;padding:12px 14px;
-  border:1px solid var(--line);background:white;
-  color:var(--ink);font-size:13px;outline:none;
+  border:1px solid var(--line);background:white;color:var(--ink);font-size:13px;outline:none;
 }
 .filters input:focus,.filters select:focus,.detail-select:focus{
   border-color:var(--teal);box-shadow:0 0 0 2px rgba(52,125,124,.1);
@@ -223,25 +188,16 @@ td strong{color:var(--navy)}
 
 /* Market detail */
 .detail-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin-top:20px}
-.detail-card{
-  background:#f6f3ec;padding:25px;border:1px solid var(--line);
-}
-.detail-card h3{
-  font-family:'Playfair Display',serif;font-size:25px;
-  color:var(--navy);margin:0 0 15px;
-}
+.detail-card{background:#f6f3ec;padding:25px;border:1px solid var(--line)}
+.detail-card h3{font-family:'Playfair Display',serif;font-size:25px;color:var(--navy);margin:0 0 15px}
 .detail-card p{font-size:13px;line-height:1.85;color:#536272}
 .metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.metric{
-  background:white;border:1px solid var(--line);padding:17px;
-}
+.metric{background:white;border:1px solid var(--line);padding:17px}
 .metric small{
   display:block;font-size:10px;color:var(--muted);
   text-transform:uppercase;letter-spacing:.8px;font-weight:700;
 }
-.metric strong{
-  display:block;font-size:19px;color:var(--navy);margin-top:9px;
-}
+.metric strong{display:block;font-size:19px;color:var(--navy);margin-top:9px}
 
 /* FX */
 .dark-section{background:var(--navy);color:white}
@@ -249,17 +205,14 @@ td strong{color:var(--navy)}
 .dark-section .section-intro{color:#bdc8d3}
 .dark-section .kicker{color:var(--gold)}
 .fx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
-.fx-card{
-  padding:24px;background:#1a2e43;border:1px solid #3a5065;
-  min-height:145px;
-}
+.fx-card{padding:24px;background:#1a2e43;border:1px solid #3a5065;min-height:145px}
 .fx-card small{
   color:#b8c5d1;font-size:10px;text-transform:uppercase;
   letter-spacing:1.4px;font-weight:700;
 }
 .fx-card strong{
   display:block;color:var(--gold-light);
-  font-family:'Playfair Display',serif;font-size:27px;margin:15px 0 9px;
+  font-family:'Playfair Display',serif;font-size:25px;margin:15px 0 9px;
 }
 .fx-card p{font-size:12px;color:#c1ceda;line-height:1.6;margin:4px 0}
 .dark-section .panel{background:#172a3e;border-color:#3a5065;box-shadow:none}
@@ -268,30 +221,18 @@ td strong{color:var(--navy)}
 .dark-section th{background:#263c52;color:#d0d9e2}
 .dark-section td{color:#e2e8ee;border-color:#35495c}
 .dark-section tbody tr:hover{background:#20364b}
-.dark-section .tag{background:#234c41;color:#bce2ce}
-.dark-section .tag.hold{background:#51402c;color:#f0d1a2}
 
 /* Scenario controls */
-.scenario-layout{
-  display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:25px;
-}
-.scenario-controls{
-  background:var(--paper);border:1px solid var(--line);padding:25px;
-}
-.weight-row{
-  padding:20px 0;border-bottom:1px solid var(--line);
-}
+.scenario-layout{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:25px}
+.scenario-controls{background:var(--paper);border:1px solid var(--line);padding:25px}
+.weight-row{padding:20px 0;border-bottom:1px solid var(--line)}
 .weight-row:first-child{padding-top:0}
 .weight-row:last-child{border-bottom:0}
-.weight-top{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;margin-bottom:12px;
-}
+.weight-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 .weight-top label{font-size:14px;font-weight:800;color:var(--navy)}
 .weight-input{
   width:92px;padding:10px;border:1px solid var(--line);
-  text-align:center;font-size:16px;font-weight:800;color:var(--navy);
-  background:white;
+  text-align:center;font-size:16px;font-weight:800;color:var(--navy);background:white;
 }
 .weight-input:focus{outline:2px solid rgba(52,125,124,.2);border-color:var(--teal)}
 .weight-row p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
@@ -301,27 +242,17 @@ td strong{color:var(--navy)}
   font-size:12px;color:var(--muted);
 }
 .normalised strong{color:var(--navy)}
-.scenario-result{
-  background:var(--navy);color:white;padding:30px;
-  min-height:350px;position:relative;
-}
-.scenario-result h3{
-  font-family:'Playfair Display',serif;font-size:29px;
-  font-weight:500;color:white;margin:0 0 13px;
-}
+.scenario-result{background:var(--navy);color:white;padding:30px;min-height:350px;position:relative}
+.scenario-result h3{font-family:'Playfair Display',serif;font-size:29px;font-weight:500;color:white;margin:0 0 13px}
 .scenario-result p{font-size:13px;line-height:1.8;color:#c3ced8}
-.scenario-item{
-  padding:18px 0;border-bottom:1px solid #3a4d61;
-  font-size:13px;line-height:1.7;
-}
+.scenario-item{padding:18px 0;border-bottom:1px solid #3a4d61;font-size:13px;line-height:1.7}
 .scenario-item:last-child{border-bottom:0}
 .scenario-item span{color:var(--gold);font-size:10px;letter-spacing:1.3px;font-weight:800}
 .scenario-item strong{display:block;color:white;margin:5px 0}
 .scenario-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
 .secondary-btn{
   border:1px solid var(--line);background:transparent;
-  padding:11px 15px;font-size:11px;font-weight:700;
-  color:var(--navy);letter-spacing:.5px;
+  padding:11px 15px;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:.5px;
 }
 .secondary-btn:hover{background:#f4f1e9}
 .scenario-controls select{
@@ -331,31 +262,21 @@ td strong{color:var(--navy)}
 .scenario-help{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
 
 /* Method */
-.method-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:16px;margin-top:30px;
-}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
 .method-card{padding:23px;background:var(--paper);border:1px solid var(--line)}
-.method-card .method-no{
-  font-family:'Playfair Display',serif;color:var(--gold);
-  font-size:31px;margin-bottom:12px;
-}
+.method-card .method-no{font-family:'Playfair Display',serif;color:var(--gold);font-size:31px;margin-bottom:12px}
 .method-card h3{font-size:15px;color:var(--navy);margin:0 0 9px}
 .method-card p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
 .method-note{
   margin-top:25px;padding:22px 25px;border-left:3px solid var(--gold);
   background:#eeeae1;color:#566474;font-size:13px;line-height:1.8;
 }
-.error{
-  background:#fff0ee;border:1px solid #e8c3bd;
-  color:#8f3932;padding:17px;margin-top:20px;font-size:13px;
-}
+.error{background:#fff0ee;border:1px solid #e8c3bd;color:#8f3932;padding:17px;margin-top:20px;font-size:13px}
 .empty{font-size:13px;color:var(--muted);padding:20px 0}
 footer{background:#0b1522;color:#aab6c3;padding:32px 0}
 .footer-inner{
   width:min(1440px,88%);margin:auto;display:flex;
-  justify-content:space-between;gap:20px;flex-wrap:wrap;
-  font-size:11px;line-height:1.8;
+  justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;line-height:1.8;
 }
 footer strong{color:var(--gold-light);letter-spacing:1.5px}
 footer .footer-right{text-align:right}
@@ -390,7 +311,6 @@ footer .footer-right{text-align:right}
   .filters input{grid-column:auto}
   .hero h1{font-size:42px}
   .hero-meta{gap:20px}
-  .metrics{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -477,9 +397,7 @@ footer .footer-right{text-align:right}
       <div class="panel-head">
         <div>
           <h3>Current campaign shortlist</h3>
-          <p class="panel-subtitle">
-            The three highest-scoring markets among those currently eligible.
-          </p>
+          <p class="panel-subtitle">The three highest-scoring markets among those currently eligible.</p>
         </div>
         <span class="pill" id="snapshotLabel">Awaiting data</span>
       </div>
@@ -550,6 +468,7 @@ footer .footer-right{text-align:right}
         The published ECB reference-rate snapshot is assessed against the
         project's historical 10th-percentile threshold. A review flag is a
         screening control, not a prediction of future exchange rates.
+        Ireland uses the euro and is shown separately as the EUR baseline.
       </p>
     </div>
 
@@ -559,7 +478,7 @@ footer .footer-right{text-align:right}
       <div class="panel-head">
         <div>
           <h3>Currency snapshot details</h3>
-          <p class="panel-subtitle">Latest published rates and historical review thresholds.</p>
+          <p class="panel-subtitle">Latest published rates and historical review thresholds. Ireland is the euro baseline.</p>
         </div>
         <span class="pill neutral" id="fxSnapshotDate">Snapshot date —</span>
       </div>
@@ -726,13 +645,32 @@ const DATA_URLS = {
 let dashboardData = null;
 
 const countryNames = {
-  CZ:"Czechia", DK:"Denmark", HU:"Hungary", IE:"Ireland",
-  PL:"Poland", RO:"Romania", SE:"Sweden"
+  CZ:"Czechia",
+  DK:"Denmark",
+  HU:"Hungary",
+  IE:"Ireland",
+  PL:"Poland",
+  RO:"Romania",
+  SE:"Sweden"
+};
+
+const currencyCountries = {
+  CZK:"Czechia",
+  DKK:"Denmark",
+  HUF:"Hungary",
+  EUR:"Ireland",
+  PLN:"Poland",
+  RON:"Romania",
+  SEK:"Sweden"
 };
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, ch => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[ch]);
 }
 
@@ -751,15 +689,21 @@ function parseCSV(text) {
     const ch = text[i], next = text[i + 1];
 
     if (ch === '"') {
-      if (quoted && next === '"') { field += '"'; i++; }
-      else quoted = !quoted;
+      if (quoted && next === '"') {
+        field += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
     } else if (ch === "," && !quoted) {
-      row.push(field); field = "";
+      row.push(field);
+      field = "";
     } else if ((ch === "\n" || ch === "\r") && !quoted) {
       if (ch === "\r" && next === "\n") i++;
       row.push(field);
       if (row.some(v => v !== "")) rows.push(row);
-      row = []; field = "";
+      row = [];
+      field = "";
     } else {
       field += ch;
     }
@@ -768,50 +712,91 @@ function parseCSV(text) {
   row.push(field);
   if (row.some(v => v !== "")) rows.push(row);
 
-  if (rows.length < 2) throw new Error("The published CSV appears empty.");
+  if (rows.length < 2) {
+    throw new Error("The published CSV appears empty.");
+  }
 
   const headers = rows[0].map(h => h.trim().replace(/^\uFEFF/, ""));
+
   return rows.slice(1).map(values => {
     const item = {};
-    headers.forEach((header, i) => item[header] = (values[i] ?? "").trim());
+    headers.forEach((header, i) => {
+      item[header] = (values[i] ?? "").trim();
+    });
     return item;
   });
 }
 
 async function fetchCSV(url) {
-  const response = await fetch(url + "&cacheBust=" + Date.now(), {cache:"no-store"});
-  if (!response.ok) throw new Error("Google Sheets returned HTTP " + response.status);
+  const response = await fetch(
+    url + "&cacheBust=" + Date.now(),
+    {cache:"no-store"}
+  );
+
+  if (!response.ok) {
+    throw new Error("Google Sheets returned HTTP " + response.status);
+  }
+
   const text = await response.text();
+
   if (text.trim().startsWith("<")) {
     throw new Error("Google Sheets returned a webpage instead of CSV data.");
   }
+
   return parseCSV(text);
 }
 
-function calculateFXStatus(record) {
+/*
+  FX status logic:
+  EUR is a baseline currency and does not require conversion.
+  Six non-euro currencies are assessed against the published threshold.
+*/
+function calculateFXStatus(record, currency) {
+  if (currency === "EUR" || record?.currency === "EUR") {
+    return "EUR baseline";
+  }
+
   if (!record) return "Missing FX data — review";
-  if (record.currency === "EUR") return "EUR baseline";
 
   const rate = numberValue(record.EUR_per_local_currency);
-  const threshold = numberValue(record.historical_10th_percentile_EUR_per_local);
+  const threshold = numberValue(
+    record.historical_10th_percentile_EUR_per_local
+  );
   const age = numberValue(record.rate_age_days);
 
-  if (rate === null || threshold === null || age === null ||
-      rate <= 0 || threshold <= 0 || age < 0) {
+  if (
+    rate === null ||
+    threshold === null ||
+    age === null ||
+    rate <= 0 ||
+    threshold <= 0 ||
+    age < 0
+  ) {
     return "Invalid FX data — review";
   }
+
   if (age > 5) return "Stale FX data — review";
   if (rate < threshold) return "Exceptional depreciation — review";
+
   return "Within historical range";
 }
 
 function buildDecisionData(markets, fx) {
-  const fxMap = new Map(fx.map(row => [row.currency, row]));
+  const fxMap = new Map(
+    fx.map(row => [row.currency, row])
+  );
 
   const evaluated = markets.map(m => {
     const currency = m.currency || "EUR";
-    const fxStatus = calculateFXStatus(fxMap.get(currency));
-    const eligible = fxStatus === "EUR baseline" || fxStatus === "Within historical range";
+
+    const fxStatus = calculateFXStatus(
+      fxMap.get(currency),
+      currency
+    );
+
+    const eligible =
+      fxStatus === "EUR baseline" ||
+      fxStatus === "Within historical range";
 
     return {
       ...m,
@@ -824,27 +809,40 @@ function buildDecisionData(markets, fx) {
       reach_score: numberValue(m.reach_score),
       currency,
       calculated_fx_status: fxStatus,
-      calculated_decision_status: eligible ? "Eligible" : "Hold for human review"
+      calculated_decision_status: eligible
+        ? "Eligible"
+        : "Hold for human review"
     };
   });
 
   const eligible = evaluated
     .filter(m => m.calculated_decision_status === "Eligible")
-    .sort((a,b) => (b.priority_score ?? -Infinity) - (a.priority_score ?? -Infinity));
+    .sort((a,b) =>
+      (b.priority_score ?? -Infinity) -
+      (a.priority_score ?? -Infinity)
+    );
 
   eligible.forEach((m, i) => {
     m.calculated_eligible_rank = i + 1;
-    m.calculated_campaign_action = i < 3 ? `Priority ${i + 1} — Campaign` : "Reserve";
+    m.calculated_campaign_action =
+      i < 3 ? `Priority ${i + 1} — Campaign` : "Reserve";
   });
 
-  evaluated.filter(m => m.calculated_decision_status !== "Eligible").forEach(m => {
-    m.calculated_eligible_rank = null;
-    m.calculated_campaign_action = "Hold for human review";
-  });
+  evaluated
+    .filter(m => m.calculated_decision_status !== "Eligible")
+    .forEach(m => {
+      m.calculated_eligible_rank = null;
+      m.calculated_campaign_action = "Hold for human review";
+    });
 
   return {
-    markets, fx, evaluated, eligible,
-    held: evaluated.filter(m => m.calculated_decision_status !== "Eligible"),
+    markets,
+    fx,
+    evaluated,
+    eligible,
+    held: evaluated.filter(
+      m => m.calculated_decision_status !== "Eligible"
+    ),
     shortlist: eligible.slice(0,3),
     loadedAt: new Date().toISOString()
   };
@@ -853,8 +851,11 @@ function buildDecisionData(markets, fx) {
 async function refreshDashboard() {
   const button = document.getElementById("refreshButton");
   const status = document.getElementById("connectionStatus");
+
   button.disabled = true;
-  status.innerHTML = '<span class="dot"></span>Refreshing published data…';
+  status.innerHTML =
+    '<span class="dot"></span>Refreshing published data…';
+
   document.getElementById("errorArea").innerHTML = "";
 
   try {
@@ -864,85 +865,172 @@ async function refreshDashboard() {
     ]);
 
     if (markets.length !== 112) {
-      throw new Error(`Expected 112 market records but received ${markets.length}`);
+      throw new Error(
+        `Expected 112 market records but received ${markets.length}`
+      );
     }
-    if (fx.length !== 7) {
-      throw new Error(`Expected 7 FX records but received ${fx.length}`);
+
+    /*
+      Accept six non-euro currencies or six currencies plus
+      an optional explicit EUR baseline record.
+    */
+    const requiredCurrencies = [
+      "CZK", "DKK", "HUF", "PLN", "RON", "SEK"
+    ];
+
+    const availableCurrencies = new Set(
+      fx.map(row => row.currency)
+    );
+
+    const missingCurrencies = requiredCurrencies.filter(
+      currency => !availableCurrencies.has(currency)
+    );
+
+    if (
+      missingCurrencies.length > 0 ||
+      fx.length < 6 ||
+      fx.length > 7
+    ) {
+      throw new Error(
+        "FX data is incomplete. Missing currencies: " +
+        (missingCurrencies.join(", ") || "None") +
+        ". Expected six non-euro currencies and an optional EUR baseline row."
+      );
     }
 
     const required = [
-      "reporter", "Industry_Cluster", "exports_2024_eur",
-      "priority_score", "currency", "decision_status"
+      "reporter",
+      "Industry_Cluster",
+      "exports_2024_eur",
+      "priority_score",
+      "currency",
+      "decision_status"
     ];
-    const missing = required.filter(field => !(field in markets[0]));
-    if (missing.length) throw new Error("Missing market columns: " + missing.join(", "));
+
+    const missing = required.filter(
+      field => !(field in markets[0])
+    );
+
+    if (missing.length) {
+      throw new Error(
+        "Missing market columns: " + missing.join(", ")
+      );
+    }
 
     dashboardData = buildDecisionData(markets, fx);
 
     status.innerHTML =
-      `<span class="dot good"></span>Connected · Updated ${new Date(dashboardData.loadedAt).toLocaleString()}`;
+      `<span class="dot good"></span>Connected · Updated ${
+        new Date(dashboardData.loadedAt).toLocaleString()
+      }`;
 
     renderDashboard();
     renderMarketTable();
     renderMarketDetail();
     renderFX();
     updateScenario();
+
   } catch (error) {
-    status.innerHTML = '<span class="dot bad"></span>Data connection failed';
+    status.innerHTML =
+      '<span class="dot bad"></span>Data connection failed';
+
     document.getElementById("errorArea").innerHTML =
       `<div class="error">${escapeHTML(error.message)} Check the published CSV links and try again.</div>`;
+
   } finally {
     button.disabled = false;
   }
 }
 
 function euro(value) {
-  return value == null ? "—" : new Intl.NumberFormat("en-IE", {
-    style:"currency", currency:"EUR", maximumFractionDigits:0
-  }).format(value);
+  return value == null
+    ? "—"
+    : new Intl.NumberFormat("en-IE", {
+        style:"currency",
+        currency:"EUR",
+        maximumFractionDigits:0
+      }).format(value);
 }
+
 function formatNumber(value) {
-  return value == null ? "—" : new Intl.NumberFormat("en-IE", {
-    maximumFractionDigits:0
-  }).format(value);
+  return value == null
+    ? "—"
+    : new Intl.NumberFormat("en-IE", {
+        maximumFractionDigits:0
+      }).format(value);
 }
+
 function formatPercent(value) {
   return value == null ? "—" : value.toFixed(2) + "%";
 }
+
 function actionType(action) {
   if (String(action).includes("Campaign")) return "Campaign";
   if (String(action).includes("Hold")) return "Hold";
   return "Reserve";
 }
+
 function statusTag(status) {
   return status === "Eligible"
     ? '<span class="tag">Eligible</span>'
     : '<span class="tag hold">Human review</span>';
 }
+
 function actionTag(action) {
   const type = actionType(action);
-  if (type === "Campaign") return `<span class="tag">${escapeHTML(action)}</span>`;
-  if (type === "Hold") return '<span class="tag hold">Hold for review</span>';
+
+  if (type === "Campaign") {
+    return `<span class="tag">${escapeHTML(action)}</span>`;
+  }
+
+  if (type === "Hold") {
+    return '<span class="tag hold">Hold for review</span>';
+  }
+
   return '<span class="tag reserve">Reserve</span>';
 }
 
 function renderDashboard() {
   const d = dashboardData;
-  document.getElementById("kpiMarkets").textContent = d.evaluated.length;
-  document.getElementById("kpiEligible").textContent = d.eligible.length;
-  document.getElementById("kpiHeld").textContent = d.held.length;
-  document.getElementById("kpiCampaigns").textContent = d.shortlist.length;
 
-  const snapshot = d.fx.map(x => x.latest_rate_date).filter(Boolean).sort().pop();
+  document.getElementById("kpiMarkets").textContent =
+    d.evaluated.length;
+
+  document.getElementById("kpiEligible").textContent =
+    d.eligible.length;
+
+  document.getElementById("kpiHeld").textContent =
+    d.held.length;
+
+  document.getElementById("kpiCampaigns").textContent =
+    d.shortlist.length;
+
+  const snapshot = d.fx
+    .map(x => x.latest_rate_date)
+    .filter(Boolean)
+    .sort()
+    .pop();
+
   document.getElementById("snapshotLabel").textContent =
     "FX snapshot · " + (snapshot || "Unavailable");
 
   document.getElementById("shortlistTable").innerHTML =
     `<div class="table-wrap"><table>
-    <thead><tr><th>Priority</th><th>Market</th><th>2024 exports</th><th>Recent growth</th><th>Destinations</th><th>Score</th><th>Action</th></tr></thead>
+    <thead><tr>
+      <th>Priority</th>
+      <th>Market</th>
+      <th>2024 exports</th>
+      <th>Recent growth</th>
+      <th>Destinations</th>
+      <th>Score</th>
+      <th>Action</th>
+    </tr></thead>
     <tbody>${d.shortlist.map(m => `<tr>
       <td><strong>${m.calculated_eligible_rank}</strong></td>
-      <td><span class="table-country">${escapeHTML(m.reporter)}</span><br><span class="table-muted">${escapeHTML(m.Industry_Cluster)}</span></td>
+      <td>
+        <span class="table-country">${escapeHTML(m.reporter)}</span><br>
+        <span class="table-muted">${escapeHTML(m.Industry_Cluster)}</span>
+      </td>
       <td>${euro(m.exports_2024_eur)}</td>
       <td>${formatPercent(m.recent_growth_pct)}</td>
       <td>${formatNumber(m.destinations_2024)}</td>
@@ -950,42 +1038,70 @@ function renderDashboard() {
       <td>${actionTag(m.calculated_campaign_action)}</td>
     </tr>`).join("")}</tbody></table></div>`;
 
-  const countries = [...new Set(d.markets.map(m => m.reporter))].sort();
+  const countries = [
+    ...new Set(d.markets.map(m => m.reporter))
+  ].sort();
+
   const countrySelect = document.getElementById("countryFilter");
   const previous = countrySelect.value;
-  countrySelect.innerHTML = '<option value="">All countries</option>' +
-    countries.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(countryNames[c] || c)}</option>`).join("");
+
+  countrySelect.innerHTML =
+    '<option value="">All countries</option>' +
+    countries.map(c =>
+      `<option value="${escapeHTML(c)}">${
+        escapeHTML(countryNames[c] || c)
+      }</option>`
+    ).join("");
+
   countrySelect.value = previous;
 
   const select = document.getElementById("marketDetailSelect");
   const previousMarket = select.value;
+
   const sorted = [...d.evaluated].sort((a,b) =>
     a.reporter.localeCompare(b.reporter) ||
     a.Industry_Cluster.localeCompare(b.Industry_Cluster)
   );
-  select.innerHTML = '<option value="">Select a country–industry market</option>' +
-    sorted.map(m => `<option value="${escapeHTML(m.reporter + "|" + m.Industry_Cluster)}">${escapeHTML(countryNames[m.reporter] || m.reporter)} — ${escapeHTML(m.Industry_Cluster)}</option>`).join("");
-  if ([...select.options].some(o => o.value === previousMarket)) select.value = previousMarket;
+
+  select.innerHTML =
+    '<option value="">Select a country–industry market</option>' +
+    sorted.map(m =>
+      `<option value="${escapeHTML(m.reporter + "|" + m.Industry_Cluster)}">${
+        escapeHTML(countryNames[m.reporter] || m.reporter)
+      } — ${escapeHTML(m.Industry_Cluster)}</option>`
+    ).join("");
+
+  if ([...select.options].some(o => o.value === previousMarket)) {
+    select.value = previousMarket;
+  }
 }
 
 function renderMarketTable() {
   if (!dashboardData) return;
 
-  const query = document.getElementById("marketSearch").value.toLowerCase().trim();
+  const query = document.getElementById("marketSearch")
+    .value.toLowerCase().trim();
+
   const country = document.getElementById("countryFilter").value;
   const status = document.getElementById("statusFilter").value;
   const action = document.getElementById("actionFilter").value;
 
   const rows = dashboardData.evaluated.filter(m => {
-    const text = `${m.reporter} ${countryNames[m.reporter] || ""} ${m.Industry_Cluster}`.toLowerCase();
+    const text =
+      `${m.reporter} ${countryNames[m.reporter] || ""} ${m.Industry_Cluster}`
+      .toLowerCase();
+
     return (!query || text.includes(query)) &&
       (!country || m.reporter === country) &&
       (!status || m.calculated_decision_status === status) &&
       (!action || actionType(m.calculated_campaign_action) === action);
+
   }).sort((a,b) =>
-    (a.calculated_decision_status === b.calculated_decision_status ? 0 :
-      a.calculated_decision_status === "Eligible" ? -1 : 1) ||
-    (a.calculated_eligible_rank || 999) - (b.calculated_eligible_rank || 999)
+    (a.calculated_decision_status === b.calculated_decision_status
+      ? 0
+      : a.calculated_decision_status === "Eligible" ? -1 : 1) ||
+    (a.calculated_eligible_rank || 999) -
+    (b.calculated_eligible_rank || 999)
   );
 
   document.getElementById("marketCount").textContent =
@@ -993,9 +1109,21 @@ function renderMarketTable() {
 
   document.getElementById("marketTable").innerHTML = rows.length
     ? `<div class="table-wrap"><table>
-      <thead><tr><th>Country</th><th>Industry cluster</th><th>Exports 2024</th><th>Growth</th><th>Destinations</th><th>Score</th><th>Decision</th><th>Recommended action</th></tr></thead>
+      <thead><tr>
+        <th>Country</th>
+        <th>Industry cluster</th>
+        <th>Exports 2024</th>
+        <th>Growth</th>
+        <th>Destinations</th>
+        <th>Score</th>
+        <th>Decision</th>
+        <th>Recommended action</th>
+      </tr></thead>
       <tbody>${rows.map(m => `<tr>
-        <td><span class="table-country">${escapeHTML(m.reporter)}</span><br><span class="table-muted">${escapeHTML(countryNames[m.reporter] || m.reporter)}</span></td>
+        <td>
+          <span class="table-country">${escapeHTML(m.reporter)}</span><br>
+          <span class="table-muted">${escapeHTML(countryNames[m.reporter] || m.reporter)}</span>
+        </td>
         <td>${escapeHTML(m.Industry_Cluster)}</td>
         <td>${euro(m.exports_2024_eur)}</td>
         <td>${formatPercent(m.recent_growth_pct)}</td>
@@ -1009,20 +1137,24 @@ function renderMarketTable() {
 
 function renderMarketDetail() {
   if (!dashboardData) return;
+
   const key = document.getElementById("marketDetailSelect").value;
   const box = document.getElementById("marketDetail");
 
   if (!key) {
-    box.innerHTML = '<p class="empty">Select a market to view its decision explanation.</p>';
+    box.innerHTML =
+      '<p class="empty">Select a market to view its decision explanation.</p>';
     return;
   }
 
   const m = dashboardData.evaluated.find(x =>
     `${x.reporter}|${x.Industry_Cluster}` === key
   );
+
   if (!m) return;
 
   const held = m.calculated_decision_status !== "Eligible";
+
   const explanation = held
     ? `This market is held because its ${m.currency} FX assessment is "${m.calculated_fx_status}". Human review is required before campaign prioritisation.`
     : `This market passed the current FX eligibility screen. Its baseline score is ${m.priority_score?.toFixed(2)} and its eligible-market rank is ${m.calculated_eligible_rank}.`;
@@ -1031,9 +1163,15 @@ function renderMarketDetail() {
     <div class="detail-card">
       <h3>${escapeHTML(countryNames[m.reporter] || m.reporter)} · ${escapeHTML(m.Industry_Cluster)}</h3>
       <p>${escapeHTML(explanation)}</p>
-      <p><strong>FX assessment:</strong> ${escapeHTML(m.calculated_fx_status)}<br>
-      <strong>Recommended action:</strong> ${escapeHTML(m.calculated_campaign_action)}</p>
-      <p><strong>Scoring method:</strong> Priority score = 40% scale + 35% growth + 25% destination reach. Component scores are percentile-based.</p>
+      <p>
+        <strong>FX assessment:</strong> ${escapeHTML(m.calculated_fx_status)}<br>
+        <strong>Recommended action:</strong> ${escapeHTML(m.calculated_campaign_action)}
+      </p>
+      <p>
+        <strong>Scoring method:</strong>
+        Priority score = 40% scale + 35% growth + 25% destination reach.
+        Component scores are percentile-based.
+      </p>
       <p>Trade indicators are proxies for potential exhibition opportunity, not confirmed demand.</p>
     </div>
     <div class="metrics">
@@ -1049,55 +1187,125 @@ function renderMarketDetail() {
   </div>`;
 }
 
+/*
+  FX MONITOR
+  Six non-euro currencies are read from Google Sheets.
+  Ireland is added as an explicit EUR baseline display record
+  when it is not present in the published FX data.
+*/
 function renderFX() {
   if (!dashboardData) return;
+
   const fx = dashboardData.fx;
-  const snapshot = fx.map(x => x.latest_rate_date).filter(Boolean).sort().pop() || "Unavailable";
-  document.getElementById("fxSnapshotDate").textContent = "Snapshot · " + snapshot;
 
-  document.getElementById("fxCards").innerHTML = fx.map(r => {
-    const status = calculateFXStatus(r);
-    const review = status.toLowerCase().includes("review");
-    const heading = status === "EUR baseline" ? "Baseline" : review ? "Review required" : "Within range";
-    return `<article class="fx-card">
-      <small>${escapeHTML(r.currency)} currency</small>
-      <strong>${heading}</strong>
-      <p>${escapeHTML(r.latest_rate_date || "Date unavailable")}</p>
-      <p>${escapeHTML(status)}</p>
-    </article>`;
-  }).join("");
+  const snapshot = fx
+    .map(x => x.latest_rate_date)
+    .filter(Boolean)
+    .sort()
+    .pop() || "Unavailable";
 
+  document.getElementById("fxSnapshotDate").textContent =
+    "Snapshot · " + snapshot;
+
+  const fxDisplay = [...fx];
+
+  // Add Ireland's EUR baseline if it is absent from the source sheet.
+  if (!fxDisplay.some(row => row.currency === "EUR")) {
+    fxDisplay.push({
+      currency: "EUR",
+      latest_rate_date: snapshot,
+      local_currency_per_eur: null,
+      EUR_per_local_currency: null,
+      historical_10th_percentile_EUR_per_local: null,
+      rate_age_days: null
+    });
+  }
+
+  const order = [
+    "CZK", "DKK", "HUF", "EUR", "PLN", "RON", "SEK"
+  ];
+
+  fxDisplay.sort((a,b) =>
+    order.indexOf(a.currency) - order.indexOf(b.currency)
+  );
+
+  // Seven country/currency cards, including Ireland.
+  document.getElementById("fxCards").innerHTML =
+    fxDisplay.map(r => {
+      const status = calculateFXStatus(r, r.currency);
+      const review = status.toLowerCase().includes("review");
+
+      const heading = status === "EUR baseline"
+        ? "Euro baseline"
+        : review ? "Review required" : "Within range";
+
+      return `<article class="fx-card">
+        <small>${escapeHTML(currencyCountries[r.currency] || "Unknown")} · ${escapeHTML(r.currency)}</small>
+        <strong>${heading}</strong>
+        <p>${escapeHTML(r.latest_rate_date || "No conversion required")}</p>
+        <p>${escapeHTML(status)}</p>
+      </article>`;
+    }).join("");
+
+  // Seven-row detailed FX table.
   document.getElementById("fxTable").innerHTML =
     `<div class="table-wrap"><table>
-    <thead><tr><th>Currency</th><th>Latest rate date</th><th>Local per EUR</th><th>EUR per local</th><th>10th percentile threshold</th><th>Age (days)</th><th>Calculated status</th></tr></thead>
-    <tbody>${fx.map(r => {
-      const status = calculateFXStatus(r);
-      const eligible = status === "EUR baseline" || status === "Within historical range";
+    <thead><tr>
+      <th>Country</th>
+      <th>Currency</th>
+      <th>Latest rate date</th>
+      <th>Local per EUR</th>
+      <th>EUR per local</th>
+      <th>10th percentile threshold</th>
+      <th>Age (days)</th>
+      <th>FX assessment</th>
+    </tr></thead>
+    <tbody>${fxDisplay.map(r => {
+      const status = calculateFXStatus(r, r.currency);
+      const review = status.toLowerCase().includes("review");
+
+      const statusHTML = review
+        ? '<span class="tag hold">Human review</span>'
+        : `<span class="tag">${escapeHTML(status)}</span>`;
+
       return `<tr>
-        <td><strong>${escapeHTML(r.currency)}</strong></td>
-        <td>${escapeHTML(r.latest_rate_date)}</td>
+        <td><strong>${escapeHTML(currencyCountries[r.currency] || "Unknown")}</strong></td>
+        <td>${escapeHTML(r.currency)}</td>
+        <td>${escapeHTML(r.latest_rate_date || "—")}</td>
         <td>${numberValue(r.local_currency_per_eur) ?? "—"}</td>
         <td>${numberValue(r.EUR_per_local_currency)?.toFixed(8) ?? "—"}</td>
         <td>${numberValue(r.historical_10th_percentile_EUR_per_local)?.toFixed(8) ?? "—"}</td>
         <td>${numberValue(r.rate_age_days) ?? "—"}</td>
-        <td>${statusTag(eligible ? "Eligible" : "Hold for human review")}</td>
+        <td>${statusHTML}</td>
       </tr>`;
     }).join("")}</tbody></table></div>`;
 }
 
 /* Scenario weights: independent raw inputs, normalised only for scoring */
 function getScenarioWeights() {
-  const ids = ["scaleWeight", "growthWeight", "reachWeight"];
+  const ids = [
+    "scaleWeight",
+    "growthWeight",
+    "reachWeight"
+  ];
+
   const values = ids.map(id => {
     const input = document.getElementById(id);
     let value = Number(input.value);
+
     if (!Number.isFinite(value)) value = 0;
+
     value = Math.max(0, Math.min(100, value));
     input.value = value;
+
     return value;
   });
 
-  const total = values.reduce((sum, value) => sum + value, 0);
+  const total = values.reduce(
+    (sum, value) => sum + value,
+    0
+  );
+
   if (total === 0) return null;
 
   return {
@@ -1111,15 +1319,22 @@ function updateScenario() {
   if (!dashboardData) return;
 
   const weights = getScenarioWeights();
+
   const summary = document.getElementById("scenarioSummary");
   const shortlist = document.getElementById("scenarioShortlist");
 
   if (!weights) {
-    document.getElementById("normalisedWeights").textContent = "Please enter at least one positive value";
-    summary.textContent = "All three weights are currently zero.";
+    document.getElementById("normalisedWeights").textContent =
+      "Please enter at least one positive value";
+
+    summary.textContent =
+      "All three weights are currently zero.";
+
     shortlist.innerHTML = "";
+
     document.getElementById("scenarioCaveat").textContent =
       "Enter a positive value for at least one scoring dimension.";
+
     return;
   }
 
@@ -1130,24 +1345,29 @@ function updateScenario() {
   document.getElementById("normalisedWeights").textContent =
     `${scalePct}% scale · ${growthPct}% growth · ${reachPct}% reach`;
 
-  const simulatedCurrency = document.getElementById("fxSimulation").value;
+  const simulatedCurrency =
+    document.getElementById("fxSimulation").value;
 
   const all = dashboardData.evaluated.map(m => ({
     ...m,
+
     scenarioScore:
       (m.scale_score || 0) * weights.scale +
       (m.growth_score || 0) * weights.growth +
       (m.reach_score || 0) * weights.reach,
+
     scenarioEligible:
       m.calculated_decision_status === "Eligible" &&
       !(simulatedCurrency && m.currency === simulatedCurrency)
   }));
 
-  const eligible = all.filter(m => m.scenarioEligible).sort((x,y) =>
-    y.scenarioScore - x.scenarioScore ||
-    x.reporter.localeCompare(y.reporter) ||
-    x.Industry_Cluster.localeCompare(y.Industry_Cluster)
-  );
+  const eligible = all
+    .filter(m => m.scenarioEligible)
+    .sort((x,y) =>
+      y.scenarioScore - x.scenarioScore ||
+      x.reporter.localeCompare(y.reporter) ||
+      x.Industry_Cluster.localeCompare(y.Industry_Cluster)
+    );
 
   const heldCount = all.length - eligible.length;
   const top = eligible.slice(0,3);
@@ -1163,9 +1383,10 @@ function updateScenario() {
       </div>`).join("")
     : '<p>No eligible markets under this scenario.</p>';
 
-  document.getElementById("scenarioCaveat").textContent = simulatedCurrency
-    ? `${simulatedCurrency} has been temporarily held in this scenario. Published source data and original decisions remain unchanged.`
-    : "No additional currency hold is simulated. Published FX eligibility decisions remain in effect.";
+  document.getElementById("scenarioCaveat").textContent =
+    simulatedCurrency
+      ? `${simulatedCurrency} has been temporarily held in this scenario. Published source data and original decisions remain unchanged.`
+      : "No additional currency hold is simulated. Published FX eligibility decisions remain in effect.";
 }
 
 function resetScenario() {
@@ -1173,9 +1394,11 @@ function resetScenario() {
   document.getElementById("growthWeight").value = 35;
   document.getElementById("reachWeight").value = 25;
   document.getElementById("fxSimulation").value = "";
+
   updateScenario();
 }
 
+/* Initial data load */
 refreshDashboard();
 </script>
 
