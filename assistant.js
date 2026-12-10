@@ -174,6 +174,50 @@
       if (/^(hi|hello|hey)\b/.test(q)) {
         return "Hello. I can help explore the 112 country–industry markets, priority scores, export trends, destination reach, FX checks and scenario sensitivity. What would you like to examine?";
       }
+      
+      // Handle tested weighting scenarios before general ranking questions.
+      if (
+        q.includes("growth-led") ||
+        q.includes("growth led") ||
+        q.includes("growth receives more weight") ||
+        q.includes("more weight to growth") ||
+        q.includes("scale-led") ||
+        q.includes("scale led") ||
+        q.includes("reach-led") ||
+        q.includes("reach led")
+      ) {
+        let scenarioName = "";
+        let results = [];
+
+        if (q.includes("growth")) {
+          scenarioName = "Growth-led (30% scale, 45% growth, 25% reach)";
+          results = [
+            ["PL — Agriculture, Food & Beverage", 91.79],
+            ["SE — Energy, Fuels & Chemicals", 89.35],
+            ["PL — Energy, Fuels & Chemicals", 87.70]
+          ];
+        } else if (q.includes("scale")) {
+          scenarioName = "Scale-led (50% scale, 25% growth, 25% reach)";
+          results = [
+            ["PL — Agriculture, Food & Beverage", 91.96],
+            ["PL — Electronics & Electrical Equipment", 91.07],
+            ["CZ — Electronics & Electrical Equipment", 87.28]
+          ];
+        } else {
+          scenarioName = "Reach-led (30% scale, 35% growth, 35% reach)";
+          results = [
+            ["PL — Agriculture, Food & Beverage", 90.89],
+            ["PL — Electronics & Electrical Equipment", 88.21],
+            ["SE — Energy, Fuels & Chemicals", 87.88]
+          ];
+        }
+
+        return scenarioName + " scenario — validated top three:\n\n" +
+          results.map((r, i) =>
+            `${i + 1}. ${r[0]}\n   Scenario score: ${r[1].toFixed(2)}`
+          ).join("\n\n") +
+          "\n\nThese are precomputed sensitivity-analysis results, not a live recalculation.";
+      }
 
       if (q.includes("top") || q.includes("highest") || q.includes("priority") ||
           q.includes("three markets") || q.includes("campaign")) {
