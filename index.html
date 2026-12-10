@@ -3,728 +3,652 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101c2c">
 <title>Exhibition Market Prioritisation | NativExpo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --navy:#101c2c;--navy2:#182b40;--gold:#c7a66a;
-  --gold-light:#e4cfaa;--ivory:#f4f1e9;--white:#fff;
-  --ink:#1d2b3a;--muted:#758293;--teal:#347c83;
-  --line:#e7e4dc;--green:#287a55;--red:#a64d46;
-  --amber:#a16c24;
+ --navy:#101c2c;--navy2:#1b3046;--gold:#c7a66a;
+ --ivory:#f4f1e9;--ink:#1d2b3a;--muted:#758293;
+ --teal:#347c83;--line:#e7e4dc;--green:#287a55;--amber:#a16c24;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ivory);color:var(--ink);font-family:'DM Sans',sans-serif}
-a{text-decoration:none;color:inherit}
 button,input,select{font:inherit}
-button{cursor:pointer}
-.topbar{
-  min-height:76px;padding:0 6%;display:flex;align-items:center;
-  justify-content:space-between;background:var(--navy);color:white;
-  border-bottom:1px solid rgba(255,255,255,.12);gap:20px
-}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{
-  width:38px;height:38px;border:1px solid var(--gold);
-  display:grid;place-items:center;color:var(--gold);
-  font-family:'Playfair Display',serif;font-size:23px
-}
-.brand-name{font-size:13px;font-weight:700;letter-spacing:2px}
-.brand-sub{font-size:9px;color:#aab8c8;letter-spacing:2px;margin-top:4px}
-.nav{display:flex;gap:24px;align-items:center;font-size:11px;color:#d0d9e3;flex-wrap:wrap}
-.nav a:hover{color:var(--gold-light)}
-.nav-cta{border:1px solid var(--gold);padding:10px 15px;color:var(--gold-light)!important}
-.hero{
-  min-height:390px;position:relative;overflow:hidden;color:white;
-  background:radial-gradient(ellipse at 75% 48%,rgba(55,105,126,.36),transparent 40%),
-  linear-gradient(110deg,#101c2c 10%,#172b41 65%,#21384b);
-  padding:68px 7% 55px
-}
-.hero:before{
-  content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(90deg,transparent 0,transparent 95px,rgba(255,255,255,.035) 96px)
-}
-.hero:after{
-  content:"";position:absolute;width:480px;height:480px;border-radius:50%;
-  border:1px solid rgba(199,166,106,.18);right:-70px;top:-80px;
-  box-shadow:0 0 0 55px rgba(199,166,106,.025),0 0 0 110px rgba(199,166,106,.02)
-}
-.hero-content{position:relative;z-index:2;max-width:760px}
-.eyebrow,.kicker{
-  color:var(--gold-light);font-size:10px;font-weight:700;
-  letter-spacing:2.5px;text-transform:uppercase
-}
-.eyebrow:before{content:"";display:inline-block;width:30px;height:1px;background:var(--gold);vertical-align:middle;margin-right:12px}
-h1,h2,.stat-number,.dash-value,.rank-number{font-family:'Playfair Display',serif;font-weight:500}
-h1{font-size:clamp(39px,5.5vw,65px);line-height:1.08;letter-spacing:-1px;margin:22px 0 16px}
-h1 em{color:var(--gold-light);font-style:normal}
-.hero-desc{max-width:620px;color:#c1ceda;font-size:14px;line-height:1.85}
-.hero-note{margin-top:30px;color:#9eafbf;font-size:9px;letter-spacing:2px;text-transform:uppercase}
-.hero-note span{color:var(--gold-light);padding:0 7px}
-.section{padding:65px 7%}
-.section-heading{max-width:760px;margin-bottom:28px}
-.kicker{color:var(--teal)}
-h2{font-size:clamp(28px,3.5vw,39px);color:var(--navy);margin:10px 0}
-.section-heading p{color:var(--muted);font-size:13px;line-height:1.8}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.btn{
-  border:0;padding:12px 17px;font-size:10px;font-weight:700;
-  letter-spacing:1px;text-transform:uppercase;transition:.2s
-}
-.btn-gold{background:var(--gold);color:#152236}
-.btn-gold:hover{background:#e2c99b;transform:translateY(-1px)}
-.btn-dark{background:var(--navy);color:white}
-.btn-light{background:white;border:1px solid var(--line);color:var(--navy)}
-.btn:disabled{opacity:.5;cursor:wait}
-.status-line{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px}
-.dot{width:8px;height:8px;border-radius:50%;background:#c58b3b;display:inline-block}
+.topbar{padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--navy);color:white;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:2px}
+.brand small{display:block;color:#aab8c8;font-size:9px;margin-top:4px}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#d0d9e3}
+.hero{padding:65px 7%;background:radial-gradient(ellipse at 80% 45%,#31506a 0,transparent 40%),linear-gradient(110deg,#101c2c,#21384b);color:white}
+.eyebrow,.kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+h1,h2,.num{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(38px,5vw,62px);line-height:1.08;margin:20px 0}
+h1 em{color:#e4cfaa;font-style:normal}
+.hero p{max-width:680px;color:#c1ceda;line-height:1.8;font-size:14px}
+section{padding:54px 7%}
+.dark{background:var(--navy);color:white}
+.dark h2{color:white}
+.dark .section-intro{color:#bdc8d3}
+h2{font-size:clamp(27px,3vw,38px);color:var(--navy);margin:10px 0}
+.section-intro{font-size:12px;color:var(--muted);line-height:1.8;max-width:800px}
+.toolbar,.panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{border:0;padding:12px 17px;background:var(--gold);color:#152236;font-weight:700;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.btn:disabled{opacity:.5}
+.status{font-size:11px;color:var(--muted);margin-top:10px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c58b3b;margin-right:7px}
 .dot.good{background:#32966a}.dot.bad{background:#b34e48}
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
-.kpi{
-  background:white;border:1px solid var(--line);padding:22px 23px;
-  min-height:125px
-}
-.kpi-label{color:var(--muted);font-size:9px;letter-spacing:1.3px;text-transform:uppercase}
-.kpi-value{font-size:34px;color:var(--navy);margin:8px 0 3px;font-family:'Playfair Display',serif}
-.kpi-sub{font-size:10px;color:var(--muted)}
-.panel{background:white;border:1px solid var(--line);padding:25px;margin-top:18px}
-.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}
-.panel-heading h3{margin:0;color:var(--navy);font-size:16px}
-.panel-heading p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:720px}
-th{
-  text-align:left;padding:12px 11px;background:#f7f6f2;color:#647183;
-  font-size:9px;text-transform:uppercase;letter-spacing:.8px;
-  white-space:nowrap;border-bottom:1px solid var(--line)
-}
-td{padding:13px 11px;border-bottom:1px solid #efeee9;font-size:11px;vertical-align:middle}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:22px 0}
+.kpi,.panel{background:white;border:1px solid var(--line);padding:21px}
+.kpi small,.metric small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.num{font-size:34px;color:var(--navy);margin:7px 0}
+.panel{margin-top:16px}
+.panel h3{margin:0;color:var(--navy);font-size:15px}
+.panel-head p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.table-wrap{overflow-x:auto;margin-top:15px}
+table{width:100%;border-collapse:collapse;min-width:780px}
+th{text-align:left;padding:11px;background:#f7f6f2;color:#647183;font-size:9px;text-transform:uppercase;letter-spacing:.7px;white-space:nowrap}
+td{padding:12px 11px;border-bottom:1px solid #efeee9;font-size:11px;vertical-align:middle}
 tbody tr:hover{background:#faf9f5}
-.country-code{font-weight:700;color:var(--navy)}
-.industry-name{font-weight:600;color:#26384a;min-width:190px}
-.score{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
-.tag{
-  display:inline-block;padding:5px 8px;font-size:9px;
-  letter-spacing:.3px;background:#edf3f0;color:var(--green);
-  white-space:nowrap
-}
+.tag{display:inline-block;padding:5px 8px;font-size:9px;background:#edf3f0;color:var(--green);white-space:nowrap}
 .tag.hold{background:#f7eee4;color:var(--amber)}
 .tag.reserve{background:#eef1f4;color:#596b7d}
-.rank-number{font-size:24px;color:var(--gold)}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-.filters input,.filters select,.detail-select{
-  min-height:40px;padding:9px 11px;border:1px solid var(--line);
-  background:white;color:var(--ink);font-size:11px;min-width:160px
-}
-.filters input{flex:1;min-width:220px}
-.detail-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
-.detail-card{background:#f8f7f3;border:1px solid var(--line);padding:20px}
-.detail-card h4{margin:0 0 12px;color:var(--navy);font-size:14px}
-.detail-card p{font-size:11px;color:#667384;line-height:1.8;margin:7px 0}
-.detail-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.metric{background:white;border:1px solid var(--line);padding:12px}
-.metric small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase}
-.metric strong{display:block;margin-top:5px;color:var(--navy);font-size:15px}
-.dark-section{background:var(--navy);color:white}
-.dark-section h2{color:white}
-.dark-section .section-heading p{color:#b6c3d0}
-.fx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.fx-card{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.045);padding:18px}
-.fx-card small{font-size:9px;color:#aab9c7;letter-spacing:1px;text-transform:uppercase}
-.fx-card strong{display:block;font-size:22px;color:var(--gold-light);margin:9px 0}
-.fx-card p{font-size:10px;color:#bdc8d3;line-height:1.6;margin:4px 0}
-.dark-section .table-wrap{border:1px solid rgba(255,255,255,.13)}
-.dark-section th{background:#1b3046;color:#c3cfda;border-color:#31465a}
-.dark-section td{color:#e1e7ec;border-color:#31465a}
-.dark-section tbody tr:hover{background:#1a3046}
-.dark-section .panel{background:#14263a;border-color:#31465a}
-.dark-section .panel-heading h3{color:white}
-.dark-section .panel-heading p{color:#b6c3d0}
-.scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.scenario-control{padding:17px;background:#f8f7f3;border:1px solid var(--line)}
-.scenario-control label{display:flex;justify-content:space-between;gap:10px;font-size:11px;font-weight:700;color:var(--navy)}
-.scenario-control input{width:100%;margin-top:13px;accent-color:var(--teal)}
-.scenario-control small{color:var(--muted);font-size:10px;line-height:1.6}
-.scenario-result{background:var(--navy);color:white;padding:22px}
-.scenario-result h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;margin:0 0 8px}
-.scenario-result p{font-size:11px;color:#bdc8d3;line-height:1.7}
-.scenario-result .tag{margin-top:8px}
-.disclaimer{font-size:10px;color:var(--muted);line-height:1.8;margin-top:18px}
-footer{background:#0b1522;color:#aab6c3;padding:28px 7%;display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:10px;flex-wrap:wrap}
-footer strong{color:var(--gold-light)}
-.loading{padding:25px;background:white;border:1px solid var(--line);color:var(--muted);font-size:12px}
-.error-box{padding:18px;background:#fff0ee;border:1px solid #e8c3bd;color:#8f3932;font-size:12px;line-height:1.7}
-.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}
-@media(max-width:900px){
-  .kpi-grid{grid-template-columns:repeat(2,1fr)}
-  .fx-grid{grid-template-columns:repeat(2,1fr)}
-  .nav{gap:12px}
-}
-@media(max-width:650px){
-  .topbar{padding:15px 5%;align-items:flex-start;flex-direction:column}
-  .nav{width:100%;gap:15px;font-size:10px}
-  .hero{padding:55px 6%}
-  .section{padding:48px 6%}
-  .kpi-grid,.fx-grid,.scenario-grid,.detail-grid{grid-template-columns:1fr}
-  .panel{padding:16px}
-  footer{padding:25px 6%;display:block;line-height:2}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.filters input,.filters select,.detail-select{padding:10px;border:1px solid var(--line);background:white;min-height:39px;font-size:11px}
+.filters input{flex:1;min-width:210px}
+.detail-grid,.scenario-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
+.detail-card{background:#f8f7f3;padding:18px;border:1px solid var(--line)}
+.detail-card p{font-size:11px;line-height:1.8;color:#596879}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.metric{background:#fff;border:1px solid var(--line);padding:12px}
+.metric strong{display:block;color:var(--navy);margin-top:6px;font-size:14px}
+.fx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:20px}
+.fx-card{padding:17px;border:1px solid #3b5064;background:#182b40}
+.fx-card small{color:#b6c3d0;font-size:9px;text-transform:uppercase;letter-spacing:1px}
+.fx-card strong{display:block;color:#e4cfaa;font-size:22px;margin:8px 0}
+.fx-card p{font-size:10px;color:#c1ceda;line-height:1.5;margin:4px 0}
+.dark .panel{background:#14263a;border-color:#31465a}
+.dark .panel h3{color:white}
+.dark th{background:#1b3046;color:#c3cfda}
+.dark td{color:#e1e7ec;border-color:#31465a}
+.scenario-control{padding:15px;background:#f8f7f3;border:1px solid var(--line);margin-bottom:10px}
+.scenario-control label{display:flex;justify-content:space-between;font-size:11px;font-weight:700}
+.scenario-control input{width:100%;margin-top:12px;accent-color:var(--teal)}
+.scenario-result{background:var(--navy);color:white;padding:20px}
+.scenario-result h3{color:white;font-family:'Playfair Display',serif;font-size:22px}
+.scenario-result p{font-size:11px;line-height:1.7;color:#bdc8d3}
+.scenario-result .item{padding:12px 0;border-bottom:1px solid #3a4b5e;font-size:11px}
+.note{font-size:10px;color:var(--muted);line-height:1.8;margin-top:18px}
+.error{background:#fff0ee;border:1px solid #e8c3bd;color:#8f3932;padding:14px;margin-top:14px;font-size:12px}
+footer{padding:25px 7%;background:#0b1522;color:#aab6c3;font-size:10px}
+footer strong{color:#e4cfaa}
+@media(max-width:850px){.kpis{grid-template-columns:repeat(2,1fr)}.fx-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){
+ section{padding:42px 5%}.topbar{padding:16px 5%}.nav{gap:12px}
+ .kpis,.fx-grid,.detail-grid,.scenario-grid{grid-template-columns:1fr}
+ .hero{padding:48px 5%}.panel{padding:15px}
 }
 </style>
 </head>
 
 <body>
 <nav class="topbar">
-  <a class="brand" href="#">
-    <div class="brand-mark">N</div>
-    <div>
-      <div class="brand-name">NATIVEXPO</div>
-      <div class="brand-sub">INTERNATIONAL</div>
-    </div>
-  </a>
-  <div class="nav">
-    <a href="#overview">Overview</a>
-    <a href="#shortlist">Campaign shortlist</a>
-    <a href="#markets">Market explorer</a>
-    <a href="#fx">FX monitor</a>
-    <a href="#scenario">Scenario rehearsal</a>
-  </div>
+ <a class="brand" href="#top">NATIVEXPO<small>INTERNATIONAL</small></a>
+ <div class="nav">
+  <a href="#overview">Overview</a>
+  <a href="#shortlist">Campaign shortlist</a>
+  <a href="#markets">Market explorer</a>
+  <a href="#fx">FX monitor</a>
+  <a href="#scenario">Scenario rehearsal</a>
+ </div>
 </nav>
 
-<header class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">European Market Intelligence</div>
-    <h1>Where the world<br>of business meets<br><em>opportunity.</em></h1>
-    <p class="hero-desc">
-      An evidence-led decision-support prototype for prioritising European
-      country–industry markets. Explore trade scale, recent growth,
-      international reach and currency review conditions.
-    </p>
-    <div class="hero-note">
-      DATA-DRIVEN DECISIONS <span>•</span> EUROPEAN MARKETS
-      <span>•</span> COMMERCIAL INTELLIGENCE
-    </div>
-  </div>
+<header class="hero" id="top">
+ <div class="eyebrow">European Market Intelligence</div>
+ <h1>Where the world<br>of business meets<br><em>opportunity.</em></h1>
+ <p>An evidence-led decision-support prototype for prioritising European country–industry markets. Explore trade scale, recent growth, international reach and currency review conditions.</p>
 </header>
 
 <main>
-<section class="section" id="overview">
-  <div class="toolbar">
-    <div>
-      <div class="kicker">Executive decision environment</div>
-      <h2>Intelligence at a glance.</h2>
-      <div class="status-line">
-        <span class="dot" id="connectionDot"></span>
-        <span id="connectionStatus">Connecting to published decision data…</span>
-      </div>
-    </div>
-    <button class="btn btn-gold" id="refreshButton" onclick="refreshDashboard()">↻ Refresh data</button>
+<section id="overview">
+ <div class="toolbar">
+  <div>
+   <div class="kicker">Executive decision environment</div>
+   <h2>Intelligence at a glance.</h2>
+   <div class="status" id="connectionStatus"><span class="dot"></span>Connecting to published decision data…</div>
   </div>
+  <button class="btn" id="refreshButton" onclick="refreshDashboard()">↻ Refresh data</button>
+ </div>
+ <div id="errorArea"></div>
 
-  <div id="errorArea"></div>
+ <div class="kpis">
+  <article class="kpi"><small>Markets evaluated</small><div class="num" id="kpiMarkets">—</div><small>Country–industry combinations</small></article>
+  <article class="kpi"><small>Eligible markets</small><div class="num" id="kpiEligible">—</div><small>Passed current FX screening</small></article>
+  <article class="kpi"><small>Human review</small><div class="num" id="kpiHeld">—</div><small>Held by review rules</small></article>
+  <article class="kpi"><small>Campaign priorities</small><div class="num" id="kpiCampaigns">—</div><small>Three available campaign slots</small></article>
+ </div>
 
-  <div class="kpi-grid">
-    <article class="kpi"><div class="kpi-label">Markets evaluated</div><div class="kpi-value" id="kpiMarkets">—</div><div class="kpi-sub">Country–industry combinations</div></article>
-    <article class="kpi"><div class="kpi-label">Eligible markets</div><div class="kpi-value" id="kpiEligible">—</div><div class="kpi-sub">Passed current FX screening</div></article>
-    <article class="kpi"><div class="kpi-label">Human review</div><div class="kpi-value" id="kpiHeld">—</div><div class="kpi-sub">Markets held by review rules</div></article>
-    <article class="kpi"><div class="kpi-label">Campaign priorities</div><div class="kpi-value" id="kpiCampaigns">—</div><div class="kpi-sub">Three available campaign slots</div></article>
-  </div>
-
-  <div class="panel" id="shortlist">
-    <div class="panel-heading">
-      <div>
-        <h3>Current campaign shortlist</h3>
-        <p>Top three eligible markets ranked by the approved baseline priority score.</p>
-      </div>
-      <span class="tag" id="snapshotLabel">Awaiting data</span>
-    </div>
-    <div id="shortlistTable" class="loading">Loading campaign recommendations…</div>
-  </div>
+ <div class="panel" id="shortlist">
+  <div class="panel-head"><div><h3>Current campaign shortlist</h3><p>Top three eligible markets ranked by the baseline priority score.</p></div><span class="tag" id="snapshotLabel">Awaiting data</span></div>
+  <div id="shortlistTable">Loading campaign recommendations…</div>
+ </div>
 </section>
 
-<section class="section" id="markets" style="padding-top:15px">
-  <div class="section-heading">
-    <div class="kicker">Explore the evidence</div>
-    <h2>Country–industry market explorer.</h2>
-    <p>Search and filter the full set of 112 markets. Scores are based on the project's scale, growth and destination-reach indicators.</p>
+<section id="markets">
+ <div class="kicker">Explore the evidence</div>
+ <h2>Country–industry market explorer.</h2>
+ <p class="section-intro">Search and filter all markets. Recommended actions distinguish campaign priorities, reserve markets and markets requiring human review.</p>
+ <div class="panel">
+  <div class="filters">
+   <input id="marketSearch" type="search" placeholder="Search country or industry…" oninput="renderMarketTable()">
+   <select id="countryFilter" onchange="renderMarketTable()"><option value="">All countries</option></select>
+   <select id="statusFilter" onchange="renderMarketTable()">
+    <option value="">All decisions</option><option value="Eligible">Eligible</option><option value="Hold for human review">Human review</option>
+   </select>
+   <select id="actionFilter" onchange="renderMarketTable()">
+    <option value="">All recommended actions</option><option value="Campaign">Campaign</option><option value="Reserve">Reserve</option><option value="Hold">Hold</option>
+   </select>
   </div>
+  <div class="status" id="marketCount"></div>
+  <div id="marketTable">Market records will appear here.</div>
+ </div>
 
-  <div class="panel">
-    <div class="filters">
-      <input id="marketSearch" type="search" placeholder="Search country or industry…" oninput="renderMarketTable()">
-      <select id="countryFilter" onchange="renderMarketTable()">
-        <option value="">All countries</option>
-      </select>
-      <select id="statusFilter" onchange="renderMarketTable()">
-        <option value="">All decision statuses</option>
-        <option value="Eligible">Eligible</option>
-        <option value="Hold for human review">Human review</option>
-      </select>
-    </div>
-    <div class="status-line" id="marketCount"></div>
-    <div id="marketTable" class="loading">Market records will appear here.</div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading">
-      <div>
-        <h3>Market explanation</h3>
-        <p>Select a market to inspect its evidence and current decision.</p>
-      </div>
-    </div>
-    <select class="detail-select" id="marketDetailSelect" onchange="renderMarketDetail()">
-      <option value="">Select a market</option>
-    </select>
-    <div id="marketDetail" style="margin-top:16px">
-      <div class="empty">Select a market to view its decision explanation.</div>
-    </div>
-  </div>
+ <div class="panel">
+  <div class="panel-head"><div><h3>Market explanation</h3><p>Select a market to inspect its evidence, score components and decision.</p></div></div>
+  <select class="detail-select" id="marketDetailSelect" onchange="renderMarketDetail()"><option value="">Select a market</option></select>
+  <div id="marketDetail"><p class="note">Select a market to view its decision explanation.</p></div>
+ </div>
 </section>
 
-<section class="section dark-section" id="fx">
-  <div class="section-heading">
-    <div class="kicker">Currency verification</div>
-    <h2>FX risk monitor.</h2>
-    <p>Published ECB reference-rate snapshot and the project's historical 10th-percentile review threshold. A review flag means human review is required; it is not a forecast of currency movements.</p>
-  </div>
-  <div class="fx-grid" id="fxCards">
-    <div class="fx-card"><small>Loading FX data</small><strong>—</strong><p>Awaiting published snapshot.</p></div>
-  </div>
-  <div class="panel" style="margin-top:20px">
-    <div class="panel-heading">
-      <div><h3>Currency snapshot details</h3><p>Latest published rate and threshold for each currency.</p></div>
-      <span class="tag" id="fxSnapshotDate">Snapshot date —</span>
-    </div>
-    <div class="table-wrap" id="fxTable"></div>
-  </div>
+<section class="dark" id="fx">
+ <div class="kicker">Currency verification</div>
+ <h2>FX risk monitor.</h2>
+ <p class="section-intro">Published ECB reference-rate snapshot and the project's historical 10th-percentile review threshold. A review flag means human review is required; it is not a forecast of currency movements.</p>
+ <div class="fx-grid" id="fxCards">Loading FX data…</div>
+ <div class="panel">
+  <div class="panel-head"><div><h3>Currency snapshot details</h3><p>Latest published rate and threshold for each currency.</p></div><span class="tag" id="fxSnapshotDate">Snapshot date —</span></div>
+  <div id="fxTable"></div>
+ </div>
 </section>
 
-<section class="section" id="scenario">
-  <div class="section-heading">
-    <div class="kicker">Decision rehearsal</div>
-    <h2>Test alternative assumptions.</h2>
-    <p>Adjust the relative importance of market scale, growth and international reach. You can also simulate an FX review flag for one currency. These changes apply only in this browser session.</p>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading">
-      <div><h3>Scoring assumptions</h3><p>Weights are normalised automatically to total 100%.</p></div>
-      <button class="btn btn-light" onclick="resetScenario()">Reset baseline</button>
+<section id="scenario">
+ <div class="kicker">Decision rehearsal</div>
+ <h2>Test alternative assumptions.</h2>
+ <p class="section-intro">Adjust the relative importance of market scale, growth and international reach. You can also simulate an FX review flag for one currency. Changes apply only in this browser session.</p>
+ <div class="panel">
+  <div class="panel-head"><div><h3>Scoring assumptions</h3><p>Weights are normalised automatically to total 100%.</p></div><button class="btn" onclick="resetScenario()">Reset baseline</button></div>
+  <div class="scenario-grid">
+   <div>
+    <div class="scenario-control">
+     <label for="scaleWeight">Market scale <strong id="scaleWeightLabel">40%</strong></label>
+     <input id="scaleWeight" type="range" min="0" max="100" value="40" oninput="updateScenario()">
+     <small>Relative importance of 2024 export value.</small>
     </div>
-    <div class="scenario-grid">
-      <div>
-        <div class="scenario-control">
-          <label for="scaleWeight">Market scale <strong id="scaleWeightLabel">40%</strong></label>
-          <input id="scaleWeight" type="range" min="0" max="100" value="40" oninput="updateScenario()">
-          <small>Relative importance of 2024 export value.</small>
-        </div>
-        <div class="scenario-control" style="margin-top:12px">
-          <label for="growthWeight">Growth momentum <strong id="growthWeightLabel">35%</strong></label>
-          <input id="growthWeight" type="range" min="0" max="100" value="35" oninput="updateScenario()">
-          <small>Relative importance of recent export growth.</small>
-        </div>
-        <div class="scenario-control" style="margin-top:12px">
-          <label for="reachWeight">International reach <strong id="reachWeightLabel">25%</strong></label>
-          <input id="reachWeight" type="range" min="0" max="100" value="25" oninput="updateScenario()">
-          <small>Relative importance of destination breadth.</small>
-        </div>
-        <div class="scenario-control" style="margin-top:12px">
-          <label for="fxSimulation">Simulate FX review</label>
-          <select id="fxSimulation" style="width:100%;margin-top:12px;padding:10px;border:1px solid var(--line)" onchange="updateScenario()">
-            <option value="">No additional simulated review</option>
-            <option value="PLN">PLN — Poland</option>
-            <option value="CZK">CZK — Czechia</option>
-            <option value="HUF">HUF — Hungary</option>
-            <option value="RON">RON — Romania</option>
-            <option value="SEK">SEK — Sweden</option>
-            <option value="DKK">DKK — Denmark</option>
-          </select>
-          <small>Selected currency's markets will be held for review in this scenario only.</small>
-        </div>
-      </div>
-      <div class="scenario-result">
-        <h3>Scenario results</h3>
-        <p id="scenarioSummary">Adjust the assumptions to see the revised shortlist.</p>
-        <div id="scenarioShortlist"></div>
-        <p id="scenarioCaveat" style="margin-top:18px"></p>
-      </div>
+    <div class="scenario-control">
+     <label for="growthWeight">Growth momentum <strong id="growthWeightLabel">35%</strong></label>
+     <input id="growthWeight" type="range" min="0" max="100" value="35" oninput="updateScenario()">
+     <small>Relative importance of recent export growth.</small>
     </div>
+    <div class="scenario-control">
+     <label for="reachWeight">International reach <strong id="reachWeightLabel">25%</strong></label>
+     <input id="reachWeight" type="range" min="0" max="100" value="25" oninput="updateScenario()">
+     <small>Relative importance of destination breadth.</small>
+    </div>
+    <div class="scenario-control">
+     <label for="fxSimulation">Simulate FX review</label>
+     <select id="fxSimulation" style="width:100%;margin-top:10px" onchange="updateScenario()">
+      <option value="">No additional simulated review</option>
+      <option value="PLN">PLN — Poland</option>
+      <option value="CZK">CZK — Czechia</option>
+      <option value="HUF">HUF — Hungary</option>
+      <option value="RON">RON — Romania</option>
+      <option value="SEK">SEK — Sweden</option>
+      <option value="DKK">DKK — Denmark</option>
+     </select>
+     <small>Selected currency's markets will be held for review in this scenario only.</small>
+    </div>
+   </div>
+   <div class="scenario-result">
+    <h3>Scenario results</h3>
+    <p id="scenarioSummary">Adjust assumptions to see the revised shortlist.</p>
+    <div id="scenarioShortlist"></div>
+    <p id="scenarioCaveat"></p>
+   </div>
   </div>
+ </div>
 </section>
 
-<section class="section">
-  <div class="section-heading">
-    <div class="kicker">Method and responsible interpretation</div>
-    <h2>Evidence informs the decision. It does not replace judgement.</h2>
-    <p>
-      Export value, recent growth and destination reach are proxies for
-      potential exhibition-market opportunity. They do not measure actual
-      exhibitor willingness, event attendance or commercial conversion.
-      The FX rule is a screening control, not a prediction. Human validation
-      is required before investment or campaign commitments.
-    </p>
-    <p id="dataFootnote" class="disclaimer">
-      Data source: Eurostat Comext annual trade data and the published ECB FX snapshot.
-    </p>
-  </div>
+<section>
+ <div class="kicker">Method and responsible interpretation</div>
+ <h2>Evidence informs the decision. It does not replace judgement.</h2>
+ <p class="section-intro">Export value, recent growth and destination reach are proxies for potential exhibition-market opportunity. They do not measure actual exhibitor willingness, event attendance or commercial conversion. The FX rule is a screening control, not a prediction. Human validation is required before investment or campaign commitments.</p>
+ <p class="note">Data source: Eurostat Comext annual trade data and the published ECB FX snapshot. The current FX snapshot is the published reference-rate extract, not a continuously streaming ECB feed.</p>
 </section>
 </main>
 
-<footer>
-  <div><strong>NATIVEXPO INTERNATIONAL</strong> · Exhibition Market Prioritisation System</div>
-  <div>Academic decision-support prototype · 2026</div>
-</footer>
+<footer><strong>NATIVEXPO INTERNATIONAL</strong> · Exhibition Market Prioritisation System · Academic decision-support prototype · 2026</footer>
 
-<script src="app.js"></script>
 <script>
+"use strict";
+
+/* Published Google Sheets CSV endpoints */
+const DATA_URLS = {
+ markets: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRCVF7MaS6Xx-rljgd4XhLTCmdhwXVmsexBCjDg0m3SDIptwQ7pXc_X9TJlL8nRTEPiKqJdz-rKfmym/pub?gid=0&single=true&output=csv",
+ fx: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRCVF7MaS6Xx-rljgd4XhLTCmdhwXVmsexBCjDg0m3SDIptwQ7pXc_X9TJlL8nRTEPiKqJdz-rKfmym/pub?gid=1515558211&single=true&output=csv"
+};
+
 let dashboardData = null;
-let scenarioResults = null;
 
 const countryNames = {
-  CZ:"Czechia", DK:"Denmark", HU:"Hungary", IE:"Ireland",
-  PL:"Poland", RO:"Romania", SE:"Sweden"
+ CZ:"Czechia", DK:"Denmark", HU:"Hungary", IE:"Ireland",
+ PL:"Poland", RO:"Romania", SE:"Sweden"
 };
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  })[char]);
+ return String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+ })[ch]);
 }
 
-function formatNumber(value) {
-  return value == null ? "—" : new Intl.NumberFormat("en-IE", {
-    maximumFractionDigits:0
-  }).format(value);
+function numberValue(value) {
+ if (value === null || value === undefined || value === "") return null;
+ const cleaned = String(value).replace(/[€$£,%\s,]/g, "");
+ const result = Number(cleaned);
+ return Number.isFinite(result) ? result : null;
 }
 
-function formatEuro(value) {
-  if (value == null) return "—";
-  return new Intl.NumberFormat("en-IE", {
-    style:"currency", currency:"EUR", maximumFractionDigits:0
-  }).format(value);
+function parseCSV(text) {
+ const rows = [];
+ let row = [], field = "", quoted = false;
+
+ for (let i = 0; i < text.length; i++) {
+  const ch = text[i], next = text[i + 1];
+
+  if (ch === '"') {
+   if (quoted && next === '"') { field += '"'; i++; }
+   else quoted = !quoted;
+  } else if (ch === "," && !quoted) {
+   row.push(field); field = "";
+  } else if ((ch === "\n" || ch === "\r") && !quoted) {
+   if (ch === "\r" && next === "\n") i++;
+   row.push(field);
+   if (row.some(v => v !== "")) rows.push(row);
+   row = []; field = "";
+  } else {
+   field += ch;
+  }
+ }
+
+ row.push(field);
+ if (row.some(v => v !== "")) rows.push(row);
+
+ if (rows.length < 2) throw new Error("The published CSV appears empty.");
+
+ const headers = rows[0].map(h => h.trim().replace(/^\uFEFF/, ""));
+ return rows.slice(1).map(values => {
+  const item = {};
+  headers.forEach((header, i) => item[header] = (values[i] ?? "").trim());
+  return item;
+ });
 }
 
-function formatPercent(value) {
-  return value == null ? "—" : `${Number(value).toFixed(2)}%`;
+async function fetchCSV(url) {
+ const response = await fetch(url + "&cacheBust=" + Date.now(), {cache:"no-store"});
+ if (!response.ok) throw new Error("Google Sheets returned HTTP " + response.status);
+ const text = await response.text();
+ if (text.trim().startsWith("<")) throw new Error("Google Sheets returned a webpage instead of CSV data.");
+ return parseCSV(text);
 }
 
-function statusTag(status) {
-  if (status === "Eligible") return '<span class="tag">Eligible</span>';
-  return '<span class="tag hold">Human review</span>';
+function calculateFXStatus(record) {
+ if (!record) return "Missing FX data — review";
+ if (record.currency === "EUR") return "EUR baseline";
+
+ const rate = numberValue(record.EUR_per_local_currency);
+ const threshold = numberValue(record.historical_10th_percentile_EUR_per_local);
+ const age = numberValue(record.rate_age_days);
+
+ if (rate === null || threshold === null || age === null || rate <= 0 || threshold <= 0 || age < 0) {
+  return "Invalid FX data — review";
+ }
+ if (age > 5) return "Stale FX data — review";
+ if (rate < threshold) return "Exceptional depreciation — review";
+ return "Within historical range";
 }
 
-function actionTag(action) {
-  if (String(action).includes("Campaign")) return `<span class="tag">${escapeHTML(action)}</span>`;
-  if (String(action).includes("Hold")) return '<span class="tag hold">Hold for review</span>';
-  return '<span class="tag reserve">Reserve</span>';
+function buildDecisionData(markets, fx) {
+ const fxMap = new Map(fx.map(row => [row.currency, row]));
+
+ const evaluated = markets.map(m => {
+  const currency = m.currency || "EUR";
+  const fxRecord = fxMap.get(currency);
+  const fxStatus = calculateFXStatus(fxRecord);
+  const eligible = fxStatus === "EUR baseline" || fxStatus === "Within historical range";
+
+  return {
+   ...m,
+   exports_2024_eur: numberValue(m.exports_2024_eur),
+   recent_growth_pct: numberValue(m["recent_growth_pct (%)"]),
+   destinations_2024: numberValue(m.destinations_2024),
+   priority_score: numberValue(m.priority_score),
+   scale_score: numberValue(m.scale_score),
+   growth_score: numberValue(m.growth_score),
+   reach_score: numberValue(m.reach_score),
+   currency,
+   calculated_fx_status: fxStatus,
+   calculated_decision_status: eligible ? "Eligible" : "Hold for human review"
+  };
+ });
+
+ const eligible = evaluated
+  .filter(m => m.calculated_decision_status === "Eligible")
+  .sort((a,b) => (b.priority_score ?? -Infinity) - (a.priority_score ?? -Infinity));
+
+ eligible.forEach((m, i) => {
+  m.calculated_eligible_rank = i + 1;
+  m.calculated_campaign_action = i < 3 ? `Priority ${i + 1} — Campaign` : "Reserve";
+ });
+
+ evaluated.filter(m => m.calculated_decision_status !== "Eligible").forEach(m => {
+  m.calculated_eligible_rank = null;
+  m.calculated_campaign_action = "Hold for human review";
+ });
+
+ return {
+  markets, fx, evaluated, eligible,
+  held: evaluated.filter(m => m.calculated_decision_status !== "Eligible"),
+  shortlist: eligible.slice(0,3),
+  loadedAt: new Date().toISOString()
+ };
 }
 
 async function refreshDashboard() {
-  const button = document.getElementById("refreshButton");
-  const dot = document.getElementById("connectionDot");
-  const status = document.getElementById("connectionStatus");
+ const button = document.getElementById("refreshButton");
+ const status = document.getElementById("connectionStatus");
+ button.disabled = true;
+ status.innerHTML = '<span class="dot"></span>Refreshing published data…';
+ document.getElementById("errorArea").innerHTML = "";
 
-  button.disabled = true;
-  status.textContent = "Refreshing published data…";
-  dot.className = "dot";
-  document.getElementById("errorArea").innerHTML = "";
+ try {
+  const [markets, fx] = await Promise.all([
+   fetchCSV(DATA_URLS.markets),
+   fetchCSV(DATA_URLS.fx)
+  ]);
 
-  try {
-    dashboardData = await window.loadPublishedData();
-    dot.className = "dot good";
-    status.textContent = `Connected · Loaded ${new Date(dashboardData.loadedAt).toLocaleString()}`;
-
-    renderDashboard();
-    renderMarketTable();
-    renderMarketDetail();
-    renderFX();
-    updateScenario();
-  } catch (error) {
-    dot.className = "dot bad";
-    status.textContent = "Data connection failed";
-    document.getElementById("errorArea").innerHTML =
-      `<div class="error-box">${escapeHTML(error.message)}. Please retry. The dashboard has not confirmed a fresh data load.</div>`;
-  } finally {
-    button.disabled = false;
+  if (markets.length !== 112) {
+   throw new Error(`Expected 112 market records but received ${markets.length}`);
   }
+  if (fx.length !== 7) {
+   throw new Error(`Expected 7 FX records but received ${fx.length}`);
+  }
+
+  const required = [
+   "reporter", "Industry_Cluster", "exports_2024_eur",
+   "priority_score", "currency", "decision_status"
+  ];
+  const missing = required.filter(field => !(field in markets[0]));
+  if (missing.length) throw new Error("Missing market columns: " + missing.join(", "));
+
+  dashboardData = buildDecisionData(markets, fx);
+
+  document.getElementById("connectionStatus").innerHTML =
+   `<span class="dot good"></span>Connected · Loaded ${new Date(dashboardData.loadedAt).toLocaleString()}`;
+
+  renderDashboard();
+  renderMarketTable();
+  renderMarketDetail();
+  renderFX();
+  updateScenario();
+ } catch (error) {
+  status.innerHTML = '<span class="dot bad"></span>Data connection failed';
+  document.getElementById("errorArea").innerHTML =
+   `<div class="error">${escapeHTML(error.message)}. Check the published CSV links and try again.</div>`;
+ } finally {
+  button.disabled = false;
+ }
+}
+
+function euro(value) {
+ return value == null ? "—" : new Intl.NumberFormat("en-IE", {
+  style:"currency", currency:"EUR", maximumFractionDigits:0
+ }).format(value);
+}
+function formatNumber(value) {
+ return value == null ? "—" : new Intl.NumberFormat("en-IE", {maximumFractionDigits:0}).format(value);
+}
+function formatPercent(value) {
+ return value == null ? "—" : value.toFixed(2) + "%";
+}
+function actionType(action) {
+ if (String(action).includes("Campaign")) return "Campaign";
+ if (String(action).includes("Hold")) return "Hold";
+ return "Reserve";
+}
+function statusTag(status) {
+ return status === "Eligible"
+  ? '<span class="tag">Eligible</span>'
+  : '<span class="tag hold">Human review</span>';
+}
+function actionTag(action) {
+ const type = actionType(action);
+ if (type === "Campaign") return `<span class="tag">${escapeHTML(action)}</span>`;
+ if (type === "Hold") return '<span class="tag hold">Hold for review</span>';
+ return '<span class="tag reserve">Reserve</span>';
 }
 
 function renderDashboard() {
-  const data = dashboardData;
-  const eligible = data.eligible;
-  const held = data.held;
-  const shortlist = data.shortlist;
+ const d = dashboardData;
+ document.getElementById("kpiMarkets").textContent = d.evaluated.length;
+ document.getElementById("kpiEligible").textContent = d.eligible.length;
+ document.getElementById("kpiHeld").textContent = d.held.length;
+ document.getElementById("kpiCampaigns").textContent = d.shortlist.length;
 
-  document.getElementById("kpiMarkets").textContent = data.markets.length;
-  document.getElementById("kpiEligible").textContent = eligible.length;
-  document.getElementById("kpiHeld").textContent = held.length;
-  document.getElementById("kpiCampaigns").textContent = shortlist.length;
+ const snapshot = d.fx.map(x => x.latest_rate_date).filter(Boolean).sort().pop();
+ document.getElementById("snapshotLabel").textContent = "FX snapshot · " + (snapshot || "Unavailable");
 
-  const snapshot = data.fx.map(x => x.latest_rate_date).filter(Boolean).sort().pop();
-  document.getElementById("snapshotLabel").textContent = `FX snapshot · ${snapshot || "Date unavailable"}`;
+ document.getElementById("shortlistTable").innerHTML =
+ `<div class="table-wrap"><table>
+ <thead><tr><th>Priority</th><th>Market</th><th>2024 exports</th><th>Recent growth</th><th>Destinations</th><th>Score</th><th>Action</th></tr></thead>
+ <tbody>${d.shortlist.map(m => `<tr>
+ <td><strong>${m.calculated_eligible_rank}</strong></td>
+ <td><b>${escapeHTML(m.reporter)}</b><br>${escapeHTML(m.Industry_Cluster)}</td>
+ <td>${euro(m.exports_2024_eur)}</td>
+ <td>${formatPercent(m.recent_growth_pct)}</td>
+ <td>${formatNumber(m.destinations_2024)}</td>
+ <td><b>${m.priority_score?.toFixed(2) ?? "—"}</b></td>
+ <td>${actionTag(m.calculated_campaign_action)}</td>
+ </tr>`).join("")}</tbody></table></div>`;
 
-  document.getElementById("shortlistTable").innerHTML = `
-    <div class="table-wrap">
-      <table>
-        <thead><tr>
-          <th>Priority</th><th>Market</th><th>2024 exports</th>
-          <th>Recent growth</th><th>Destinations</th><th>Score</th><th>Action</th>
-        </tr></thead>
-        <tbody>
-          ${shortlist.map(m => `
-            <tr>
-              <td><span class="rank-number">${String(m.calculated_eligible_rank).padStart(2,"0")}</span></td>
-              <td><span class="country-code">${escapeHTML(m.reporter)}</span><br><span class="industry-name">${escapeHTML(m.Industry_Cluster)}</span></td>
-              <td>${formatEuro(m.exports_2024_eur)}</td>
-              <td>${formatPercent(m.recent_growth_pct)}</td>
-              <td>${formatNumber(m.destinations_2024)}</td>
-              <td class="score">${Number(m.priority_score).toFixed(2)}</td>
-              <td>${actionTag(m.calculated_campaign_action)}</td>
-            </tr>`).join("")}
-        </tbody>
-      </table>
-    </div>`;
+ const countries = [...new Set(d.markets.map(m => m.reporter))].sort();
+ const countrySelect = document.getElementById("countryFilter");
+ const previous = countrySelect.value;
+ countrySelect.innerHTML = '<option value="">All countries</option>' +
+  countries.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(countryNames[c] || c)}</option>`).join("");
+ countrySelect.value = previous;
 
-  const countries = [...new Set(data.markets.map(m => m.reporter))].sort();
-  const countryFilter = document.getElementById("countryFilter");
-  const previous = countryFilter.value;
-  countryFilter.innerHTML = '<option value="">All countries</option>' +
-    countries.map(code => `<option value="${escapeHTML(code)}">${escapeHTML(countryNames[code] || code)}</option>`).join("");
-  countryFilter.value = previous;
-
-  const detail = document.getElementById("marketDetailSelect");
-  const selected = detail.value;
-  const sorted = [...data.markets].sort((a,b) =>
-    a.reporter.localeCompare(b.reporter) ||
-    a.Industry_Cluster.localeCompare(b.Industry_Cluster)
-  );
-  detail.innerHTML = '<option value="">Select a market</option>' +
-    sorted.map(m => {
-      const key = `${m.reporter}|${m.Industry_Cluster}`;
-      return `<option value="${escapeHTML(key)}">${escapeHTML(m.reporter)} — ${escapeHTML(m.Industry_Cluster)}</option>`;
-    }).join("");
-  if ([...detail.options].some(o => o.value === selected)) detail.value = selected;
+ const select = document.getElementById("marketDetailSelect");
+ const previousMarket = select.value;
+ const sorted = [...d.evaluated].sort((a,b) =>
+  a.reporter.localeCompare(b.reporter) || a.Industry_Cluster.localeCompare(b.Industry_Cluster)
+ );
+ select.innerHTML = '<option value="">Select a market</option>' +
+  sorted.map(m => `<option value="${escapeHTML(m.reporter + "|" + m.Industry_Cluster)}">${escapeHTML(m.reporter)} — ${escapeHTML(m.Industry_Cluster)}</option>`).join("");
+ if ([...select.options].some(o => o.value === previousMarket)) select.value = previousMarket;
 }
 
 function renderMarketTable() {
-  if (!dashboardData) return;
+ if (!dashboardData) return;
 
-  const search = document.getElementById("marketSearch").value.toLowerCase().trim();
-  const country = document.getElementById("countryFilter").value;
-  const status = document.getElementById("statusFilter").value;
+ const query = document.getElementById("marketSearch").value.toLowerCase().trim();
+ const country = document.getElementById("countryFilter").value;
+ const status = document.getElementById("statusFilter").value;
+ const action = document.getElementById("actionFilter").value;
 
-  const filtered = dashboardData.evaluated.filter(m => {
-    const text = `${m.reporter} ${countryNames[m.reporter] || ""} ${m.Industry_Cluster}`.toLowerCase();
-    return (!search || text.includes(search)) &&
-      (!country || m.reporter === country) &&
-      (!status || m.calculated_decision_status === status);
-  }).sort((a,b) => {
-    if (a.calculated_decision_status !== b.calculated_decision_status) {
-      return a.calculated_decision_status === "Eligible" ? -1 : 1;
-    }
-    return (a.calculated_eligible_rank || 999) - (b.calculated_eligible_rank || 999) ||
-      b.priority_score - a.priority_score;
-  });
+ const rows = dashboardData.evaluated.filter(m => {
+  const text = `${m.reporter} ${countryNames[m.reporter] || ""} ${m.Industry_Cluster}`.toLowerCase();
+  return (!query || text.includes(query)) &&
+   (!country || m.reporter === country) &&
+   (!status || m.calculated_decision_status === status) &&
+   (!action || actionType(m.calculated_campaign_action) === action);
+ }).sort((a,b) =>
+  (a.calculated_decision_status === b.calculated_decision_status ? 0 :
+   a.calculated_decision_status === "Eligible" ? -1 : 1) ||
+  (a.calculated_eligible_rank || 999) - (b.calculated_eligible_rank || 999)
+ );
 
-  document.getElementById("marketCount").textContent =
-    `Showing ${filtered.length} of ${dashboardData.markets.length} markets`;
+ document.getElementById("marketCount").textContent =
+  `Showing ${rows.length} of ${dashboardData.evaluated.length} markets`;
 
-  if (!filtered.length) {
-    document.getElementById("marketTable").innerHTML = '<div class="empty">No markets match your search.</div>';
-    return;
-  }
-
-  document.getElementById("marketTable").innerHTML = `
-    <div class="table-wrap">
-      <table>
-      <thead><tr>
-        <th>Country</th><th>Industry cluster</th><th>Exports 2024</th>
-        <th>Growth</th><th>Destinations</th><th>Score</th>
-        <th>Decision</th><th>Recommended action</th>
-      </tr></thead>
-        <tbody>
-        ${filtered.map(m => `
-          <tr>
-            <td><span class="country-code">${escapeHTML(m.reporter)}</span><br><span style="color:#758293;font-size:9px">${escapeHTML(countryNames[m.reporter] || m.reporter)}</span></td>
-            <td class="industry-name">${escapeHTML(m.Industry_Cluster)}</td>
-            <td>${formatEuro(m.exports_2024_eur)}</td>
-            <td>${formatPercent(m.recent_growth_pct)}</td>
-            <td>${formatNumber(m.destinations_2024)}</td>
-            <td class="score">${Number(m.priority_score).toFixed(2)}</td>
-            <td>${statusTag(m.calculated_decision_status)}</td>
-            <td>${actionTag(m.calculated_campaign_action)}</td>
-          </tr>`).join("")}
-        </tbody>
-      </table>
-    </div>`;
+ document.getElementById("marketTable").innerHTML = rows.length
+  ? `<div class="table-wrap"><table>
+    <thead><tr><th>Country</th><th>Industry cluster</th><th>Exports 2024</th><th>Growth</th><th>Destinations</th><th>Score</th><th>Decision</th><th>Recommended action</th></tr></thead>
+    <tbody>${rows.map(m => `<tr>
+     <td><b>${escapeHTML(m.reporter)}</b><br>${escapeHTML(countryNames[m.reporter] || m.reporter)}</td>
+     <td>${escapeHTML(m.Industry_Cluster)}</td>
+     <td>${euro(m.exports_2024_eur)}</td>
+     <td>${formatPercent(m.recent_growth_pct)}</td>
+     <td>${formatNumber(m.destinations_2024)}</td>
+     <td><b>${m.priority_score?.toFixed(2) ?? "—"}</b></td>
+     <td>${statusTag(m.calculated_decision_status)}</td>
+     <td>${actionTag(m.calculated_campaign_action)}</td>
+    </tr>`).join("")}</tbody></table></div>`
+  : '<p class="note">No markets match your filters.</p>';
 }
 
 function renderMarketDetail() {
-  if (!dashboardData) return;
-  const key = document.getElementById("marketDetailSelect").value;
-  const container = document.getElementById("marketDetail");
+ if (!dashboardData) return;
+ const key = document.getElementById("marketDetailSelect").value;
+ const box = document.getElementById("marketDetail");
 
-  if (!key) {
-    container.innerHTML = '<div class="empty">Select a market to view its decision explanation.</div>';
-    return;
-  }
+ if (!key) {
+  box.innerHTML = '<p class="note">Select a market to view its decision explanation.</p>';
+  return;
+ }
 
-  const market = dashboardData.evaluated.find(
-    m => `${m.reporter}|${m.Industry_Cluster}` === key
-  );
-  if (!market) return;
+ const m = dashboardData.evaluated.find(x => `${x.reporter}|${x.Industry_Cluster}` === key);
+ if (!m) return;
 
-  const isHeld = market.calculated_decision_status !== "Eligible";
-  const reason = isHeld
-    ? `This market is held because its ${market.currency} FX status is "${market.calculated_fx_status}". Human review is required before campaign prioritisation.`
-    : `This market passed the current FX eligibility screen. Its priority score is ${Number(market.priority_score).toFixed(2)}, and its eligible-market rank is ${market.calculated_eligible_rank}.`;
+ const held = m.calculated_decision_status !== "Eligible";
+ const explanation = held
+  ? `This market is held because its ${m.currency} FX assessment is "${m.calculated_fx_status}". Human review is required before campaign prioritisation.`
+  : `This market passed the current FX eligibility screen. Its baseline score is ${m.priority_score?.toFixed(2)} and its eligible-market rank is ${m.calculated_eligible_rank}.`;
 
-  container.innerHTML = `
-    <div class="detail-grid">
-      <div class="detail-card">
-        <h4>${escapeHTML(countryNames[market.reporter] || market.reporter)} · ${escapeHTML(market.Industry_Cluster)}</h4>
-        ${statusTag(market.calculated_decision_status)}
-        <p>${escapeHTML(reason)}</p>
-        <p><strong>FX assessment:</strong> ${escapeHTML(market.calculated_fx_status)}</p>
-        <p><strong>Recommended action:</strong> ${escapeHTML(market.calculated_campaign_action)}</p>
-        <p><strong>Interpretation:</strong> Trade indicators are proxies for potential exhibition opportunity, not confirmed demand.</p>
-      </div>
-      <div class="detail-metrics">
-        <div class="metric"><small>2024 exports</small><strong>${formatEuro(market.exports_2024_eur)}</strong></div>
-        <div class="metric"><small>Recent growth</small><strong>${formatPercent(market.recent_growth_pct)}</strong></div>
-        <div class="metric"><small>Destination reach</small><strong>${formatNumber(market.destinations_2024)}</strong></div>
-        <div class="metric"><small>Priority score</small><strong>${Number(market.priority_score).toFixed(2)}</strong></div>
-        <div class="metric"><small>Currency</small><strong>${escapeHTML(market.currency)}</strong></div>
-        <div class="metric"><small>Eligible rank</small><strong>${market.calculated_eligible_rank ?? "Not ranked"}</strong></div>
-      </div>
-    </div>`;
+ box.innerHTML = `<div class="detail-grid">
+ <div class="detail-card">
+  <h3>${escapeHTML(countryNames[m.reporter] || m.reporter)} · ${escapeHTML(m.Industry_Cluster)}</h3>
+  <p>${escapeHTML(explanation)}</p>
+  <p><b>FX assessment:</b> ${escapeHTML(m.calculated_fx_status)}<br>
+  <b>Recommended action:</b> ${escapeHTML(m.calculated_campaign_action)}</p>
+  <p><b>Scoring method:</b> Priority score = 40% scale + 35% growth + 25% destination reach. Component scores are percentile-based.</p>
+  <p>Trade indicators are proxies for potential exhibition opportunity, not confirmed demand.</p>
+ </div>
+ <div class="metrics">
+  <div class="metric"><small>2024 exports</small><strong>${euro(m.exports_2024_eur)}</strong></div>
+  <div class="metric"><small>Recent growth</small><strong>${formatPercent(m.recent_growth_pct)}</strong></div>
+  <div class="metric"><small>Destination reach</small><strong>${formatNumber(m.destinations_2024)}</strong></div>
+  <div class="metric"><small>Priority score</small><strong>${m.priority_score?.toFixed(2) ?? "—"}</strong></div>
+  <div class="metric"><small>Scale component</small><strong>${m.scale_score?.toFixed(2) ?? "—"}</strong></div>
+  <div class="metric"><small>Growth component</small><strong>${m.growth_score?.toFixed(2) ?? "—"}</strong></div>
+  <div class="metric"><small>Reach component</small><strong>${m.reach_score?.toFixed(2) ?? "—"}</strong></div>
+  <div class="metric"><small>Eligible rank</small><strong>${m.calculated_eligible_rank ?? "Not ranked"}</strong></div>
+ </div></div>`;
 }
 
 function renderFX() {
-  if (!dashboardData) return;
-  const fx = dashboardData.fx;
-  const dates = fx.map(x => x.latest_rate_date).filter(Boolean).sort();
-  const snapshot = dates[dates.length - 1] || "Unavailable";
-  document.getElementById("fxSnapshotDate").textContent = `Snapshot · ${snapshot}`;
+ if (!dashboardData) return;
+ const fx = dashboardData.fx;
+ const snapshot = fx.map(x => x.latest_rate_date).filter(Boolean).sort().pop() || "Unavailable";
+ document.getElementById("fxSnapshotDate").textContent = "Snapshot · " + snapshot;
 
-  document.getElementById("fxCards").innerHTML = fx.map(record => {
-    const status = evaluateFX(record);
-    const isReview = status.includes("review");
-    return `
-      <article class="fx-card">
-        <small>${escapeHTML(record.currency)} currency</small>
-        <strong>${escapeHTML(status === "EUR baseline" ? "Baseline" : isReview ? "Review" : "Within range")}</strong>
-        <p>${escapeHTML(record.latest_rate_date || "Date unavailable")}</p>
-        <p>${escapeHTML(status)}</p>
-      </article>`;
-  }).join("");
+ document.getElementById("fxCards").innerHTML = fx.map(r => {
+  const status = calculateFXStatus(r);
+  const review = status.toLowerCase().includes("review");
+  const heading = status === "EUR baseline" ? "Baseline" : review ? "Review" : "Within range";
+  return `<article class="fx-card">
+   <small>${escapeHTML(r.currency)} currency</small>
+   <strong>${heading}</strong>
+   <p>${escapeHTML(r.latest_rate_date || "Date unavailable")}</p>
+   <p>${escapeHTML(status)}</p>
+  </article>`;
+ }).join("");
 
-  document.getElementById("fxTable").innerHTML = `
-    <table>
-      <thead><tr>
-        <th>Currency</th><th>Latest rate date</th><th>Local per EUR</th>
-        <th>EUR per local</th><th>10th percentile threshold</th><th>Age (days)</th><th>Calculated status</th>
-      </tr></thead>
-      <tbody>
-      ${fx.map(record => `
-        <tr>
-          <td><strong>${escapeHTML(record.currency)}</strong></td>
-          <td>${escapeHTML(record.latest_rate_date)}</td>
-          <td>${record.local_currency_per_eur}</td>
-          <td>${Number(record.EUR_per_local_currency).toFixed(8)}</td>
-          <td>${Number(record.historical_10th_percentile_EUR_per_local).toFixed(8)}</td>
-          <td>${record.rate_age_days}</td>
-          <td>${statusTag(evaluateFX(record) === "EUR baseline" || evaluateFX(record) === "Within historical range" ? "Eligible" : "Hold for human review")}</td>
-        </tr>`).join("")}
-      </tbody>
-    </table>`;
-}
-
-function evaluateFX(record) {
-  if (!record) return "Missing FX data — review";
-  if (record.currency === "EUR") return "EUR baseline";
-
-  const rate = Number(record.EUR_per_local_currency);
-  const threshold = Number(record.historical_10th_percentile_EUR_per_local);
-  const age = Number(record.rate_age_days);
-
-  if (!Number.isFinite(rate) || !Number.isFinite(threshold) ||
-      !Number.isFinite(age) || rate <= 0 || threshold <= 0 || age < 0) {
-    return "Invalid FX data — review";
-  }
-  if (age > 5) return "Stale FX data — review";
-  if (rate < threshold) return "Exceptional depreciation — review";
-  return "Within historical range";
+ document.getElementById("fxTable").innerHTML =
+ `<div class="table-wrap"><table>
+ <thead><tr><th>Currency</th><th>Latest rate date</th><th>Local per EUR</th><th>EUR per local</th><th>10th percentile threshold</th><th>Age (days)</th><th>Calculated status</th></tr></thead>
+ <tbody>${fx.map(r => {
+  const status = calculateFXStatus(r);
+  const eligible = status === "EUR baseline" || status === "Within historical range";
+  return `<tr>
+   <td><b>${escapeHTML(r.currency)}</b></td>
+   <td>${escapeHTML(r.latest_rate_date)}</td>
+   <td>${numberValue(r.local_currency_per_eur) ?? "—"}</td>
+   <td>${numberValue(r.EUR_per_local_currency)?.toFixed(8) ?? "—"}</td>
+   <td>${numberValue(r.historical_10th_percentile_EUR_per_local)?.toFixed(8) ?? "—"}</td>
+   <td>${numberValue(r.rate_age_days) ?? "—"}</td>
+   <td>${statusTag(eligible ? "Eligible" : "Hold for human review")}</td>
+  </tr>`;
+ }).join("")}</tbody></table></div>`;
 }
 
 function updateScenario() {
-  if (!dashboardData) return;
+ if (!dashboardData) return;
 
-  const rawScale = Number(document.getElementById("scaleWeight").value);
-  const rawGrowth = Number(document.getElementById("growthWeight").value);
-  const rawReach = Number(document.getElementById("reachWeight").value);
-  const total = rawScale + rawGrowth + rawReach || 1;
+ const a = Number(document.getElementById("scaleWeight").value);
+ const b = Number(document.getElementById("growthWeight").value);
+ const c = Number(document.getElementById("reachWeight").value);
+ const total = a + b + c || 1;
 
-  const weights = {
-    scale: rawScale / total,
-    growth: rawGrowth / total,
-    reach: rawReach / total
-  };
+ const weights = {scale:a/total, growth:b/total, reach:c/total};
 
-  document.getElementById("scaleWeightLabel").textContent = `${(weights.scale*100).toFixed(1)}%`;
-  document.getElementById("growthWeightLabel").textContent = `${(weights.growth*100).toFixed(1)}%`;
-  document.getElementById("reachWeightLabel").textContent = `${(weights.reach*100).toFixed(1)}%`;
+ document.getElementById("scaleWeightLabel").textContent = (weights.scale*100).toFixed(1) + "%";
+ document.getElementById("growthWeightLabel").textContent = (weights.growth*100).toFixed(1) + "%";
+ document.getElementById("reachWeightLabel").textContent = (weights.reach*100).toFixed(1) + "%";
 
-  const simulatedCurrency = document.getElementById("fxSimulation").value;
+ const simulatedCurrency = document.getElementById("fxSimulation").value;
 
-  const scenarioMarkets = dashboardData.evaluated.map(m => {
-    const simulatedHold = simulatedCurrency && m.currency === simulatedCurrency;
-    const eligible = m.calculated_decision_status === "Eligible" && !simulatedHold;
+ const all = dashboardData.evaluated.map(m => ({
+  ...m,
+  scenarioScore:
+   (m.scale_score || 0)*weights.scale +
+   (m.growth_score || 0)*weights.growth +
+   (m.reach_score || 0)*weights.reach,
+  scenarioEligible:
+   m.calculated_decision_status === "Eligible" &&
+   !(simulatedCurrency && m.currency === simulatedCurrency)
+ }));
 
-    const score =
-      (Number(m.scale_score) || 0) * weights.scale +
-      (Number(m.growth_score) || 0) * weights.growth +
-      (Number(m.reach_score) || 0) * weights.reach;
+ const eligible = all.filter(m => m.scenarioEligible).sort((x,y) =>
+  y.scenarioScore - x.scenarioScore ||
+  x.reporter.localeCompare(y.reporter) ||
+  x.Industry_Cluster.localeCompare(y.Industry_Cluster)
+ );
 
-    return {...m, scenarioScore:score, scenarioEligible:eligible};
-  });
+ const heldCount = all.length - eligible.length;
+ const top = eligible.slice(0,3);
 
-  const eligible = scenarioMarkets
-    .filter(m => m.scenarioEligible)
-    .sort((a,b) => b.scenarioScore - a.scenarioScore ||
-      a.reporter.localeCompare(b.reporter) ||
-      a.Industry_Cluster.localeCompare(b.Industry_Cluster));
+ document.getElementById("scenarioSummary").textContent =
+  `${eligible.length} markets eligible · ${heldCount} held · weights normalised to 100%.`;
 
-  const shortlist = eligible.slice(0,3);
-  scenarioResults = {eligible, shortlist};
+ document.getElementById("scenarioShortlist").innerHTML = top.map((m,i) =>
+  `<div class="item"><span style="color:#c8b080">PRIORITY ${i+1}</span><br>
+  <b>${escapeHTML(m.reporter)} · ${escapeHTML(m.Industry_Cluster)}</b><br>
+  Scenario score: ${m.scenarioScore.toFixed(2)}</div>`
+ ).join("");
 
-  document.getElementById("scenarioSummary").textContent =
-    `${eligible.length} markets eligible · ${scenarioMarkets.length - eligible.length} held · weights normalised to 100%.`;
-
-  document.getElementById("scenarioShortlist").innerHTML = shortlist.map((m,i) => `
-    <div style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15)">
-      <div style="font-size:9px;color:#c8b080;letter-spacing:1px">PRIORITY ${i+1}</div>
-      <strong style="display:block;margin:5px 0">${escapeHTML(m.reporter)} · ${escapeHTML(m.Industry_Cluster)}</strong>
-      <span style="font-size:11px;color:#d5dee6">Scenario score: ${m.scenarioScore.toFixed(2)}</span>
-    </div>`).join("");
-
-  document.getElementById("scenarioCaveat").textContent =
-    simulatedCurrency
-      ? `${simulatedCurrency} has been temporarily held in this scenario. The source data and published decision results remain unchanged.`
-      : "No additional currency hold is simulated. The published FX eligibility decisions remain in effect.";
+ document.getElementById("scenarioCaveat").textContent = simulatedCurrency
+  ? `${simulatedCurrency} has been temporarily held in this scenario. Published source data and decisions remain unchanged.`
+  : "No additional currency hold is simulated. Published FX eligibility decisions remain in effect.";
 }
 
 function resetScenario() {
-  document.getElementById("scaleWeight").value = 40;
-  document.getElementById("growthWeight").value = 35;
-  document.getElementById("reachWeight").value = 25;
-  document.getElementById("fxSimulation").value = "";
-  updateScenario();
+ document.getElementById("scaleWeight").value = 40;
+ document.getElementById("growthWeight").value = 35;
+ document.getElementById("reachWeight").value = 25;
+ document.getElementById("fxSimulation").value = "";
+ updateScenario();
 }
 
 refreshDashboard();
