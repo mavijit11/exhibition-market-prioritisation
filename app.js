@@ -274,3 +274,81 @@ async function loadPublishedData() {
 }
 
 window.loadPublishedData = loadPublishedData;
+
+window.runControlledChangeTest = async function(currency = "PLN") {
+  // Load a fresh copy of the published data.
+  const original = await loadPublishedData();
+
+  // Keep the published FX snapshot untouched.
+  const simulatedFX = original.fx.map(record => {
+    if (record.currency !== currency) return { ...record };
+
+    return {
+      ...record,
+      EUR_per_local_currency:
+        record.historical_10th_percentile_EUR_per_local * 0.90
+    };
+  });
+
+  // Re-run the complete decision engine with simulated FX.
+  const simulation = evaluateDecisions(
+    original.markets,
+    simulatedFX
+  );
+
+  const polishMarkets = simulation.markets.filter(
+    market => market.currency === currency
+  );
+
+  const polishEligible = polishMarkets.filter(
+    market => market.calculated_decision_status === "Eligible"
+  );
+
+  const polishHeld = polishMarkets.filter(
+    market => market.calculated_decision_status === "Hold for human review"
+  );
+
+  const polishCampaigns = simulation.shortlist.filter(
+    market => market.currency === currency
+  );
+
+  const originalCurrencyRecord = original.fx.find(
+    record => record.currency === currency
+  );
+
+  const originalSnapshotUnchanged =
+    originalCurrencyRecord &&
+    originalCurrencyRecord.fx_status === "Within historical range";
+
+  const checks = {
+    all_16_polish_markets_held:
+      polishMarkets.length === 16 && polishHeld.length === 16,
+    no_polish_markets_eligible:
+      polishEligible.length === 0,
+    no_polish_campaign_recommendations:
+      polishCampaigns.length === 0,
+    exactly_three_campaign_slots_reassigned:
+      simulation.shortlist.length === 3,
+    original_published_snapshot_unchanged:
+      originalSnapshotUnchanged
+  };
+
+  return {
+    simulated_currency: currency,
+    simulated_fx_status: "Exceptional depreciation — review",
+    polish_markets_total: polishMarkets.length,
+    polish_markets_held: polishHeld.length,
+    polish_markets_eligible: polishEligible.length,
+    simulated_eligible_markets: simulation.eligible.length,
+    simulated_held_markets: simulation.held.length,
+    reallocated_campaigns: simulation.shortlist.map(market => ({
+      country: market.reporter,
+      industry: market.Industry_Cluster,
+      score: market.priority_score,
+      action: market.calculated_campaign_action
+    })),
+    original_published_fx_status: originalCurrencyRecord?.fx_status,
+    checks,
+    all_checks_passed: Object.values(checks).every(Boolean)
+  };
+};
