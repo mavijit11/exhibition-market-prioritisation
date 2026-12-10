@@ -542,10 +542,11 @@ function renderMarketTable() {
   document.getElementById("marketTable").innerHTML = `
     <div class="table-wrap">
       <table>
-        <thead><tr>
-          <th>Country</th><th>Industry cluster</th><th>Exports 2024</th>
-          <th>Growth</th><th>Destinations</th><th>Score</th><th>Decision</th>
-        </tr></thead>
+<thead><tr>
+  <th>Country</th><th>Industry cluster</th><th>Exports 2024</th>
+  <th>Growth</th><th>Destinations</th><th>Score</th>
+  <th>Decision</th><th>Recommended action</th>
+</tr></thead>
         <tbody>
         ${filtered.map(m => `
           <tr>
