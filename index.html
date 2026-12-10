@@ -542,11 +542,11 @@ function renderMarketTable() {
   document.getElementById("marketTable").innerHTML = `
     <div class="table-wrap">
       <table>
-<thead><tr>
-  <th>Country</th><th>Industry cluster</th><th>Exports 2024</th>
-  <th>Growth</th><th>Destinations</th><th>Score</th>
-  <th>Decision</th><th>Recommended action</th>
-</tr></thead>
+      <thead><tr>
+        <th>Country</th><th>Industry cluster</th><th>Exports 2024</th>
+        <th>Growth</th><th>Destinations</th><th>Score</th>
+        <th>Decision</th><th>Recommended action</th>
+      </tr></thead>
         <tbody>
         ${filtered.map(m => `
           <tr>
@@ -557,7 +557,7 @@ function renderMarketTable() {
             <td>${formatNumber(m.destinations_2024)}</td>
             <td class="score">${Number(m.priority_score).toFixed(2)}</td>
             <td>${statusTag(m.calculated_decision_status)}</td>
-<td>${actionTag(m.calculated_campaign_action)}</td>
+            <td>${actionTag(m.calculated_campaign_action)}</td>
           </tr>`).join("")}
         </tbody>
       </table>
