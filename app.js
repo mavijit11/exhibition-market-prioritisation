@@ -36,10 +36,16 @@ function parseCSV(text) {
   row.push(value);
   if (row.some(cell => cell.trim() !== "")) rows.push(row);
 
-  const headers = rows.shift().map(h => h.trim().replace(/^\uFEFF/, ""));
+  if (!rows.length) throw new Error("The published CSV is empty.");
+
+  const headers = rows.shift().map(
+    h => h.trim().replace(/^\uFEFF/, "")
+  );
 
   return rows.map(cells =>
-    Object.fromEntries(headers.map((header, i) => [header, (cells[i] ?? "").trim()]))
+    Object.fromEntries(
+      headers.map((header, i) => [header, (cells[i] ?? "").trim()])
+    )
   );
 }
 
@@ -52,6 +58,139 @@ function numberValue(value) {
   const parsed = Number(cleaned);
 
   return Number.isFinite(parsed) ? parsed : null;
+}
+
+// Independently determine the FX decision for each currency.
+function evaluateFX(fxRecord) {
+  if (!fxRecord) return "Missing FX data — review";
+
+  const currency = fxRecord.currency;
+  if (currency === "EUR") return "EUR baseline";
+
+  const rate = numberValue(fxRecord.EUR_per_local_currency);
+  const threshold = numberValue(
+    fxRecord.historical_10th_percentile_EUR_per_local
+  );
+  const age = numberValue(fxRecord.rate_age_days);
+
+  if (
+    rate === null || threshold === null || age === null ||
+    rate <= 0 || threshold <= 0 || age < 0
+  ) {
+    return "Invalid FX data — review";
+  }
+
+  if (age > 5) return "Stale FX data — review";
+
+  if (rate < threshold) {
+    return "Exceptional depreciation — review";
+  }
+
+  return "Within historical range";
+}
+
+// Apply the decision policy independently to all market records.
+function evaluateDecisions(markets, fxRecords) {
+  const fxByCurrency = new Map(
+    fxRecords.map(record => [record.currency, record])
+  );
+
+  const evaluated = markets.map(market => {
+    const currency = market.currency;
+    const fxRecord = fxByCurrency.get(currency);
+    const calculatedFXStatus = evaluateFX(fxRecord);
+
+    const held = ![
+      "Within historical range",
+      "EUR baseline"
+    ].includes(calculatedFXStatus);
+
+    if (market.priority_score === null) {
+      throw new Error(
+        `Missing priority score: ${market.reporter} — ${market.Industry_Cluster}`
+      );
+    }
+
+    return {
+      ...market,
+      calculated_fx_status: calculatedFXStatus,
+      calculated_decision_status: held
+        ? "Hold for human review"
+        : "Eligible",
+      calculated_campaign_action: held ? "Hold for human review" : "Reserve",
+      calculated_eligible_rank: null
+    };
+  });
+
+  const eligible = evaluated
+    .filter(m => m.calculated_decision_status === "Eligible")
+    .sort((a, b) =>
+      b.priority_score - a.priority_score ||
+      a.reporter.localeCompare(b.reporter) ||
+      a.Industry_Cluster.localeCompare(b.Industry_Cluster)
+    );
+
+  eligible.forEach((market, index) => {
+    market.calculated_eligible_rank = index + 1;
+
+    if (index < 3) {
+      market.calculated_campaign_action =
+        `Priority ${index + 1} — Campaign`;
+    }
+  });
+
+  const shortlist = eligible.slice(0, 3);
+
+  const held = evaluated.filter(
+    m => m.calculated_decision_status !== "Eligible"
+  );
+
+  return {
+    markets: evaluated,
+    eligible,
+    held,
+    shortlist
+  };
+}
+
+function compareResults(evaluated, fxRecords) {
+  const fxChecks = fxRecords.map(record => {
+    const calculated = evaluateFX(record);
+
+    return {
+      currency: record.currency,
+      published_status: record.fx_status,
+      calculated_status: calculated,
+      match: record.fx_status === calculated
+    };
+  });
+
+  const decisionChecks = evaluated.markets.map(market => ({
+    market: `${market.reporter} — ${market.Industry_Cluster}`,
+    published_status: market.decision_status,
+    calculated_status: market.calculated_decision_status,
+    status_match:
+      market.decision_status === market.calculated_decision_status,
+    published_rank: numberValue(market.eligible_rank),
+    calculated_rank: market.calculated_eligible_rank,
+    rank_match:
+      numberValue(market.eligible_rank) === market.calculated_eligible_rank
+  }));
+
+  return {
+    fxChecks,
+    decisionChecks,
+    fxMismatches: fxChecks.filter(x => !x.match).length,
+    decisionMismatches: decisionChecks.filter(x => !x.status_match).length,
+    rankMismatches: decisionChecks.filter(x => !x.rank_match).length,
+    campaignCount: evaluated.shortlist.length,
+    eligibleCount: evaluated.eligible.length,
+    heldCount: evaluated.held.length,
+    allChecksPassed:
+      fxChecks.every(x => x.match) &&
+      decisionChecks.every(x => x.status_match && x.rank_match) &&
+      evaluated.shortlist.length === 3
+  };
 }
 
 async function loadPublishedData() {
@@ -69,11 +208,15 @@ async function loadPublishedData() {
     fxResponse.text()
   ]);
 
-  const markets = parseCSV(marketCSV);
-  const fx = parseCSV(fxCSV);
+  const rawMarkets = parseCSV(marketCSV);
+  const rawFX = parseCSV(fxCSV);
 
-  if (markets.length !== 112) {
-    throw new Error(`Expected 112 markets, received ${markets.length}.`);
+  if (rawMarkets.length !== 112) {
+    throw new Error(`Expected 112 markets, received ${rawMarkets.length}.`);
+  }
+
+  if (rawFX.length !== 7) {
+    throw new Error(`Expected 7 FX records, received ${rawFX.length}.`);
   }
 
   const requiredMarketFields = [
@@ -81,29 +224,51 @@ async function loadPublishedData() {
     "Industry_Cluster",
     "exports_2024_eur",
     "priority_score",
+    "currency",
     "decision_status",
-    "campaign_action",
     "eligible_rank"
   ];
 
   const missingFields = requiredMarketFields.filter(
-    field => !Object.hasOwn(markets[0], field)
+    field => !Object.hasOwn(rawMarkets[0], field)
   );
 
   if (missingFields.length) {
     throw new Error("Missing market columns: " + missingFields.join(", "));
   }
 
+  const markets = rawMarkets.map(m => ({
+    ...m,
+    exports_2024_eur: numberValue(m.exports_2024_eur),
+    previous_period_mean_eur: numberValue(m.previous_period_mean_eur),
+    recent_period_mean_eur: numberValue(m.recent_period_mean_eur),
+    priority_score: numberValue(m.priority_score),
+    recent_growth_pct: numberValue(m["recent_growth_pct (%)"]),
+    destinations_2024: numberValue(m.destinations_2024),
+    eligible_rank: numberValue(m.eligible_rank)
+  }));
+
+  const fx = rawFX.map(record => ({
+    ...record,
+    local_currency_per_eur: numberValue(record.local_currency_per_eur),
+    EUR_per_local_currency: numberValue(record.EUR_per_local_currency),
+    historical_10th_percentile_EUR_per_local: numberValue(
+      record.historical_10th_percentile_EUR_per_local
+    ),
+    rate_age_days: numberValue(record.rate_age_days)
+  }));
+
+  const evaluated = evaluateDecisions(markets, fx);
+  const validation = compareResults(evaluated, fx);
+
   return {
-    markets: markets.map(m => ({
-      ...m,
-      exports_2024_eur: numberValue(m.exports_2024_eur),
-      priority_score: numberValue(m.priority_score),
-      recent_growth_pct: numberValue(m["recent_growth_pct (%)"]),
-      destinations_2024: numberValue(m.destinations_2024),
-      eligible_rank: numberValue(m.eligible_rank)
-    })),
+    markets,
     fx,
+    evaluated: evaluated.markets,
+    eligible: evaluated.eligible,
+    held: evaluated.held,
+    shortlist: evaluated.shortlist,
+    validation,
     loadedAt: new Date().toISOString()
   };
 }
