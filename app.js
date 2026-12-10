@@ -44,9 +44,14 @@ function parseCSV(text) {
 }
 
 function numberValue(value) {
-  if (value === undefined || value === null || value.trim() === "") return null;
-  const number = Number(value.replace(/,/g, ""));
-  return Number.isFinite(number) ? number : null;
+  if (value === null || value === undefined || String(value).trim() === "") {
+    return null;
+  }
+
+  const cleaned = String(value).replace(/[€$£%,\s]/g, "");
+  const parsed = Number(cleaned);
+
+  return Number.isFinite(parsed) ? parsed : null;
 }
 
 async function loadPublishedData() {
