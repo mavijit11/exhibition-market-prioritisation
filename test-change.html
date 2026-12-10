@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controlled Change Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      color: #202b3c;
+      line-height: 1.6;
+    }
+    button {
+      background: #173c68;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    pre {
+      background: #f3f5f8;
+      padding: 16px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .pass { color: #147d45; font-weight: bold; }
+    .fail { color: #bd3030; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Controlled Change Test</h1>
+  <p>Exhibition Market Prioritisation System</p>
+
+  <p>
+    This test temporarily simulates exceptional depreciation in PLN.
+    It does not modify the published Google Sheet.
+  </p>
+
+  <button id="runTest" onclick="runTest()">
+    Run controlled-change simulation
+  </button>
+
+  <h2>Test result</h2>
+  <div id="status">Not yet run.</div>
+  <pre id="output">Click the button to begin.</pre>
+
+  <script src="app.js"></script>
+  <script>
+    async function runTest() {
+      const button = document.getElementById("runTest");
+      const status = document.getElementById("status");
+      const output = document.getElementById("output");
+
+      button.disabled = true;
+      status.textContent = "Running simulation...";
+
+      try {
+        const result = await window.runControlledChangeTest("PLN");
+
+        status.innerHTML = result.all_checks_passed
+          ? '<span class="pass">PASS — All controlled-change checks passed.</span>'
+          : '<span class="fail">FAIL — Review the test results.</span>';
+
+        output.textContent = JSON.stringify(result, null, 2);
+      } catch (error) {
+        status.innerHTML =
+          '<span class="fail">ERROR — Simulation could not complete.</span>';
+        output.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
