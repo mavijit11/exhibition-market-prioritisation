@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Connection Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #101c2c; color: white; padding: 35px; }
+    main { max-width: 700px; margin: auto; }
+    section { background: #1c3045; padding: 20px; margin: 15px 0; border-radius: 10px; }
+    .pass { color: #76dfaa; }
+    .fail { color: #ff9a9a; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; color: #d3dfeb; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Live Data Connection Test</h1>
+  <p>Exhibition Market Prioritisation System</p>
+  <section>
+    <h3>Market Decisions</h3>
+    <div id="markets">Testing...</div>
+  </section>
+  <section>
+    <h3>FX Snapshot</h3>
+    <div id="fx">Testing...</div>
+  </section>
+</main>
+<script src="app.js"></script>
+<script>
+async function test() {
+  try {
+    const data = await window.loadPublishedData();
+
+    document.getElementById("markets").innerHTML =
+      '<span class="pass">PASS</span><p>' +
+      data.markets.length + ' market records loaded.</p><pre>' +
+      JSON.stringify(data.markets[0], null, 2) + '</pre>';
+
+    document.getElementById("fx").innerHTML =
+      '<span class="pass">PASS</span><p>' +
+      data.fx.length + ' currency records loaded.</p><pre>' +
+      JSON.stringify(data.fx, null, 2) + '</pre>';
+
+  } catch (error) {
+    document.getElementById("markets").innerHTML =
+      '<span class="fail">FAILED</span><p>' + error.message + '</p>';
+    document.getElementById("fx").innerHTML =
+      '<span class="fail">Check connection and column headings.</span>';
+  }
+}
+test();
+</script>
+</body>
+</html>
