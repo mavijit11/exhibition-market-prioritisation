@@ -186,24 +186,34 @@
       text.includes("ineligible");
   };
 
-  const decisionGroup = row => {
-    const value = normalise(decisionOf(row));
+    const decisionGroup = row => {
+    const eligibility = normalise(
+      decisionOf(row) + " " + fxStatusOf(row)
+    );
 
-    if (value.includes("hold") || value.includes("review")) {
+    if (
+      eligibility.includes("hold") ||
+      eligibility.includes("review") ||
+      eligibility.includes("ineligible")
+    ) {
       return "Hold for human review";
     }
 
-    if (value.includes("campaign")) {
+    const action = normalise(
+      get(row, ["campaign_action"])
+    );
+
+    if (action.includes("campaign")) {
       return "Campaign";
     }
 
-    if (value.includes("reserve")) {
+    if (action.includes("reserve")) {
       return "Reserve";
     }
 
     return "Unclassified";
   };
-
+  
   const sortedByScore = rows =>
     [...rows].sort((a, b) =>
       (scoreOf(b) ?? -Infinity) - (scoreOf(a) ?? -Infinity)
