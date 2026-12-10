@@ -2,100 +2,450 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101c2c">
-  <title>Exhibition Market Prioritisation System | NativExpo International</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f3f6fa;
-      color: #172536;
-    }
-    header {
-      background: #101c2c;
-      color: white;
-      padding: 48px 7%;
-    }
-    .organisation {
-      color: #b8c9dc;
-      font-size: 13px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: bold;
-    }
-    h1 {
-      font-size: clamp(30px, 5vw, 48px);
-      margin: 18px 0 12px;
-      max-width: 800px;
-    }
-    header p {
-      color: #d1dce8;
-      font-size: 17px;
-      line-height: 1.6;
-      max-width: 700px;
-    }
-    main {
-      max-width: 1100px;
-      margin: 38px auto;
-      padding: 0 22px;
-    }
-    .panel {
-      background: white;
-      border: 1px solid #e0e6ed;
-      border-radius: 12px;
-      padding: 26px;
-      margin-bottom: 22px;
-    }
-    h2 { margin-top: 0; font-size: 21px; }
-    .muted { color: #64748b; line-height: 1.6; }
-    .status {
-      display: inline-block;
-      background: #fff3d6;
-      color: #805500;
-      border-radius: 20px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-    footer {
-      text-align: center;
-      color: #64748b;
-      font-size: 13px;
-      padding: 25px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c2c">
+<title>Exhibition Market Prioritisation | NativExpo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#101c2c;
+  --navy2:#182b40;
+  --gold:#c7a66a;
+  --gold-light:#e4cfaa;
+  --ivory:#f4f1e9;
+  --white:#fff;
+  --ink:#1d2b3a;
+  --muted:#758293;
+  --teal:#347c83;
+  --line:#e7e4dc;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
+a{text-decoration:none;color:inherit}
+.topbar{
+  height:76px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--navy);
+  color:white;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:38px;height:38px;border:1px solid var(--gold);
+  display:grid;place-items:center;color:var(--gold);
+  font-family:'Playfair Display',serif;font-size:23px;
+}
+.brand-name{font-size:13px;font-weight:700;letter-spacing:2px}
+.brand-sub{font-size:9px;color:#aab8c8;letter-spacing:2px;margin-top:4px}
+.nav{display:flex;gap:30px;align-items:center;font-size:12px;color:#d0d9e3}
+.nav a:hover{color:var(--gold-light)}
+.nav-cta{
+  border:1px solid var(--gold);padding:11px 17px;
+  color:var(--gold-light)!important;letter-spacing:1px;
+}
+.hero{
+  min-height:590px;
+  position:relative;
+  overflow:hidden;
+  color:white;
+  background:
+    radial-gradient(ellipse at 75% 48%,rgba(55,105,126,.36),transparent 40%),
+    linear-gradient(110deg,#101c2c 10%,#172b41 65%,#21384b);
+  padding:90px 7% 75px;
+}
+.hero:before{
+  content:"";
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0,transparent 95px,rgba(255,255,255,.035) 96px);
+  pointer-events:none;
+}
+.hero:after{
+  content:"";
+  position:absolute;width:570px;height:570px;border-radius:50%;
+  border:1px solid rgba(199,166,106,.18);
+  right:-80px;top:-40px;
+  box-shadow:0 0 0 55px rgba(199,166,106,.025),0 0 0 110px rgba(199,166,106,.02);
+}
+.hero-content{position:relative;z-index:2;max-width:680px}
+.eyebrow{
+  display:flex;align-items:center;gap:12px;
+  color:var(--gold-light);font-size:10px;
+  font-weight:700;letter-spacing:3px;text-transform:uppercase;
+}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(43px,6.3vw,76px);
+  line-height:1.08;font-weight:500;
+  letter-spacing:-1.5px;margin:27px 0 20px;
+}
+h1 em{color:var(--gold-light);font-style:normal}
+.hero-desc{
+  max-width:540px;color:#c1ceda;
+  font-size:15px;line-height:1.9;
+}
+.hero-actions{display:flex;gap:15px;margin-top:36px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:15px 23px;font-size:11px;font-weight:700;
+  letter-spacing:1.3px;text-transform:uppercase;
+  transition:.25s;
+}
+.btn-gold{background:var(--gold);color:#152236}
+.btn-gold:hover{background:#e2c99b;transform:translateY(-2px)}
+.btn-outline{border:1px solid rgba(255,255,255,.35);color:white}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold-light)}
+.hero-note{
+  margin-top:62px;color:#9eafbf;font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.hero-note span{color:var(--gold-light)}
+.hall-art{
+  position:absolute;z-index:1;right:5%;bottom:0;
+  width:43%;height:78%;opacity:.9;
+  perspective:800px;
+}
+.hall-roof{
+  position:absolute;top:8%;left:10%;width:82%;height:25%;
+  border-top:2px solid rgba(228,207,170,.65);
+  transform:skewY(-13deg);
+  background:linear-gradient(180deg,rgba(199,166,106,.1),transparent);
+}
+.hall-beam{
+  position:absolute;top:8%;height:72%;width:1px;
+  background:linear-gradient(rgba(228,207,170,.7),transparent);
+  transform:skewY(-20deg);
+}
+.beam1{left:25%}.beam2{left:48%}.beam3{left:72%}
+.expo-floor{
+  position:absolute;bottom:0;left:0;width:100%;height:48%;
+  background:linear-gradient(160deg,transparent 15%,rgba(255,255,255,.07));
+  clip-path:polygon(25% 0,100% 0,100% 100%,0 100%);
+}
+.booth{
+  position:absolute;bottom:10%;width:23%;height:36%;
+  background:linear-gradient(140deg,rgba(54,91,112,.95),rgba(22,41,59,.95));
+  border:1px solid rgba(228,207,170,.6);
+  box-shadow:0 0 28px rgba(199,166,106,.12);
+  transform:skewY(-10deg);
+}
+.booth:before{
+  content:"";position:absolute;top:-10px;left:-1px;width:100%;height:10px;
+  background:var(--gold);opacity:.85;
+}
+.booth:after{
+  content:"";position:absolute;left:20%;right:20%;top:32%;height:2px;
+  background:var(--gold-light);box-shadow:0 12px 0 rgba(228,207,170,.5),0 24px 0 rgba(228,207,170,.25);
+}
+.b1{left:13%;height:32%}.b2{left:40%;height:44%;width:25%}.b3{right:4%;height:30%}
+.light{
+  position:absolute;bottom:45%;width:90px;height:160px;
+  background:linear-gradient(180deg,rgba(228,207,170,.15),transparent);
+  filter:blur(16px);
+}
+.l1{left:23%}.l2{left:62%}
+.stats-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:#fff;padding:30px 7%;
+  border-bottom:1px solid var(--line);
+}
+.stat{padding:8px 26px;border-right:1px solid var(--line)}
+.stat:first-child{padding-left:0}
+.stat:last-child{border:0}
+.stat-number{
+  font-family:'Playfair Display',serif;
+  font-size:35px;color:var(--navy);
+}
+.stat-label{
+  color:var(--muted);font-size:10px;
+  text-transform:uppercase;letter-spacing:1.5px;margin-top:5px;
+}
+.section{padding:85px 7%}
+.section-heading{max-width:650px;margin-bottom:38px}
+.kicker{color:var(--teal);font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}
+h2{
+  font-family:'Playfair Display',serif;
+  font-weight:500;font-size:clamp(30px,4vw,43px);
+  color:var(--navy);margin:13px 0;
+}
+.section-heading p{color:var(--muted);font-size:14px;line-height:1.8}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{
+  background:#fff;border:1px solid var(--line);
+  padding:30px 27px;min-height:220px;
+  transition:.3s;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:0 18px 35px rgba(16,28,44,.08)}
+.feature-icon{
+  width:43px;height:43px;border:1px solid #d8c49f;
+  display:grid;place-items:center;color:#9a7740;
+  font-size:20px;margin-bottom:24px;
+}
+.feature h3{font-size:16px;color:var(--navy);margin:0 0 10px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+.dashboard{
+  background:var(--navy);color:white;padding:75px 7%;
+  position:relative;overflow:hidden;
+}
+.dashboard:after{
+  content:"";position:absolute;width:400px;height:400px;
+  border:1px solid rgba(199,166,106,.16);border-radius:50%;
+  right:-100px;top:-180px;
+  box-shadow:0 0 0 45px rgba(199,166,106,.025),0 0 0 90px rgba(199,166,106,.02);
+}
+.dashboard-inner{position:relative;z-index:1}
+.dashboard h2{color:white}
+.dashboard .section-heading p{color:#aebdcb}
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dash-card{
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.045);padding:24px;
+}
+.dash-card small{color:#aab9c7;letter-spacing:1px;text-transform:uppercase;font-size:9px}
+.dash-value{font-family:'Playfair Display',serif;font-size:31px;color:var(--gold-light);margin:12px 0}
+.dash-card p{color:#aab9c7;font-size:11px;line-height:1.7;margin:0}
+.priority-section{background:#fff}
+.priority-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.priority{
+  padding:25px;border:1px solid var(--line);
+  position:relative;background:#fff;
+}
+.priority .rank{color:var(--gold);font-family:'Playfair Display',serif;font-size:32px}
+.priority h3{font-size:15px;color:var(--navy);margin:9px 0}
+.priority p{font-size:11px;color:var(--muted);line-height:1.7}
+.priority-tag{
+  display:inline-block;padding:6px 9px;
+  background:#e9f1ef;color:#347c83;
+  font-size:9px;letter-spacing:1px;text-transform:uppercase;
+}
+.note{font-size:10px;color:var(--muted);margin-top:20px;line-height:1.7}
+.cta{
+  margin:65px 7%;padding:48px;
+  background:linear-gradient(110deg,#e9dfcc,#f8f5ed);
+  display:flex;align-items:center;justify-content:space-between;gap:30px;
+}
+.cta h2{font-size:32px;margin:0 0 8px}
+.cta p{font-size:12px;color:#657180;margin:0}
+footer{
+  background:#0b1522;color:#aab6c3;
+  padding:35px 7%;display:flex;justify-content:space-between;
+  gap:20px;align-items:center;font-size:10px;
+  letter-spacing:.5px;
+}
+footer strong{color:var(--gold-light)}
+@media(max-width:850px){
+  .hall-art{opacity:.22;width:75%;right:-10%}
+  .feature-grid{grid-template-columns:1fr 1fr}
+  .stats-strip{grid-template-columns:1fr 1fr;gap:20px}
+  .stat:nth-child(2){border:0}
+  .dash-grid,.priority-list{grid-template-columns:1fr}
+  .nav{gap:12px}
+}
+@media(max-width:600px){
+  .topbar{padding:0 5%;height:68px}
+  .nav a:not(.nav-cta){display:none}
+  .hero{padding:75px 6% 60px;min-height:570px}
+  .hero-note{margin-top:42px}
+  .stats-strip{padding:25px 6%}
+  .stat{padding:5px 12px}
+  .stat-number{font-size:29px}
+  .section{padding:60px 6%}
+  .feature-grid{grid-template-columns:1fr}
+  .dashboard{padding:60px 6%}
+  .cta{margin:40px 6%;padding:30px;display:block}
+  .cta .btn{margin-top:22px}
+  footer{display:block;line-height:2.2}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-content{animation:rise .8s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+}
+</style>
 </head>
 <body>
-  <header>
-    <div class="organisation">NativExpo International</div>
-    <h1>Exhibition Market Prioritisation System</h1>
-    <p>Evidence-led intelligence for European exhibition market decisions.</p>
-  </header>
 
-  <main>
-    <section class="panel">
-      <span class="status">DEVELOPMENT VERSION</span>
-      <h2>European Market Intelligence</h2>
-      <p class="muted">
-        A data-driven decision-support system to evaluate European
-        country–industry markets and prioritise exhibition opportunities.
+<nav class="topbar">
+  <a class="brand" href="#">
+    <div class="brand-mark">N</div>
+    <div>
+      <div class="brand-name">NATIVEXPO</div>
+      <div class="brand-sub">INTERNATIONAL</div>
+    </div>
+  </a>
+  <div class="nav">
+    <a href="#intelligence">Intelligence</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#priorities">Market priorities</a>
+    <a class="nav-cta" href="#dashboard">EXPLORE PLATFORM ↗</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">European Market Intelligence</div>
+    <h1>Where the world<br>of business meets<br><em>opportunity.</em></h1>
+    <p class="hero-desc">
+      Evidence-led intelligence for European exhibition market decisions.
+      Discover promising country–industry markets, evaluate opportunity
+      and turn complex trade data into a focused commercial strategy.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#dashboard">Explore the platform ↗</a>
+      <a class="btn btn-outline" href="#intelligence">Discover the approach</a>
+    </div>
+    <div class="hero-note">DATA-DRIVEN DECISIONS <span>•</span> EUROPEAN MARKETS <span>•</span> COMMERCIAL INTELLIGENCE</div>
+  </div>
+  <div class="hall-art" aria-hidden="true">
+    <div class="hall-roof"></div>
+    <div class="hall-beam beam1"></div>
+    <div class="hall-beam beam2"></div>
+    <div class="hall-beam beam3"></div>
+    <div class="light l1"></div><div class="light l2"></div>
+    <div class="expo-floor"></div>
+    <div class="booth b1"></div><div class="booth b2"></div><div class="booth b3"></div>
+  </div>
+</section>
+
+<section class="stats-strip">
+  <div class="stat"><div class="stat-number">112</div><div class="stat-label">Country–industry markets</div></div>
+  <div class="stat"><div class="stat-number">80</div><div class="stat-label">Eligible markets</div></div>
+  <div class="stat"><div class="stat-number">16</div><div class="stat-label">Industry clusters</div></div>
+  <div class="stat"><div class="stat-number">03</div><div class="stat-label">Campaign priority slots</div></div>
+</section>
+
+<section class="section" id="intelligence">
+  <div class="section-heading">
+    <div class="kicker">The intelligence framework</div>
+    <h2>Beyond numbers.<br>Into opportunity.</h2>
+    <p>
+      A structured decision framework combining international trade
+      evidence, market reach and currency-risk screening to support
+      more informed exhibition investment decisions.
+    </p>
+  </div>
+  <div class="feature-grid">
+    <article class="feature">
+      <div class="feature-icon">◈</div>
+      <h3>Market scale</h3>
+      <p>Understand the size of each country–industry market through export-value evidence.</p>
+    </article>
+    <article class="feature">
+      <div class="feature-icon">↗</div>
+      <h3>Growth momentum</h3>
+      <p>Compare recent trade performance with the previous period to identify changing market conditions.</p>
+    </article>
+    <article class="feature">
+      <div class="feature-icon">◎</div>
+      <h3>International reach</h3>
+      <p>Assess the breadth of export destinations as an indicator of international market reach.</p>
+    </article>
+    <article class="feature">
+      <div class="feature-icon">⌁</div>
+      <h3>Currency verification</h3>
+      <p>Screen currency conditions using ECB reference-rate evidence and defined review thresholds.</p>
+    </article>
+    <article class="feature">
+      <div class="feature-icon">▤</div>
+      <h3>Transparent prioritisation</h3>
+      <p>Combine three weighted indicators into a consistent, explainable market-priority score.</p>
+    </article>
+    <article class="feature">
+      <div class="feature-icon">✧</div>
+      <h3>Decision support</h3>
+      <p>Translate analytical evidence into a focused shortlist for commercial review and action.</p>
+    </article>
+  </div>
+</section>
+
+<section class="dashboard" id="dashboard">
+  <div class="dashboard-inner">
+    <div class="section-heading">
+      <div class="kicker">The decision environment</div>
+      <h2>Intelligence at a glance.</h2>
+      <p>
+        The analytical foundation is established. The interactive decision
+        dashboard and live data connections will be integrated here.
       </p>
-    </section>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card">
+        <small>Markets evaluated</small>
+        <div class="dash-value">112</div>
+        <p>Seven European reporting economies across sixteen eligible industry clusters.</p>
+      </div>
+      <div class="dash-card">
+        <small>Eligible for ranking</small>
+        <div class="dash-value">80</div>
+        <p>Markets passing the current currency and eligibility screening rules.</p>
+      </div>
+      <div class="dash-card">
+        <small>Campaign shortlist</small>
+        <div class="dash-value">03</div>
+        <p>Three priority opportunities selected for the current analytical scenario.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section class="panel">
-      <h2>Decision Dashboard</h2>
-      <p class="muted">
-        The market decision dashboard, live exchange-rate verification,
-        market insights and AI-assisted explanations will appear here.
-      </p>
-    </section>
-  </main>
+<section class="section priority-section" id="priorities">
+  <div class="section-heading">
+    <div class="kicker">Current analytical shortlist</div>
+    <h2>Three opportunities.<br>One focused direction.</h2>
+    <p>Current model priorities based on the baseline weighted scoring scenario and currency eligibility checks.</p>
+  </div>
+  <div class="priority-list">
+    <article class="priority">
+      <div class="rank">01</div>
+      <h3>Poland · Agriculture, Food & Beverage</h3>
+      <p>Priority score: 91.88 · Recent growth: 50.94%</p>
+      <span class="priority-tag">Campaign priority 01</span>
+    </article>
+    <article class="priority">
+      <div class="rank">02</div>
+      <h3>Poland · Electronics & Electrical Equipment</h3>
+      <p>Priority score: 88.30 · Recent growth: 34.95%</p>
+      <span class="priority-tag">Campaign priority 02</span>
+    </article>
+    <article class="priority">
+      <div class="rank">03</div>
+      <h3>Sweden · Energy, Fuels & Chemicals</h3>
+      <p>Priority score: 87.92 · Recent growth: 57.89%</p>
+      <span class="priority-tag">Campaign priority 03</span>
+    </article>
+  </div>
+  <p class="note">
+    Analytical snapshot, not a confirmed forecast of exhibition demand.
+    Trade exports and destination reach are proxies; commercial validation
+    is required before investment or campaign decisions. Figures reflect
+    the current project dataset and will be connected to the published
+    decision data in the next development stage.
+  </p>
+</section>
 
-  <footer>
-    NativExpo International · Evidence-led market intelligence
-  </footer>
+<section class="cta">
+  <div>
+    <h2>Make every market decision count.</h2>
+    <p>Evidence-led market intelligence for a more focused exhibition strategy.</p>
+  </div>
+  <a class="btn btn-gold" href="#dashboard">Explore intelligence ↗</a>
+</section>
+
+<footer>
+  <div><strong>NATIVEXPO INTERNATIONAL</strong> · Exhibition Market Prioritisation System</div>
+  <div>Academic decision-support prototype · 2026</div>
+</footer>
+
 </body>
 </html>
