@@ -26,6 +26,16 @@
     SE: "Sweden"
   };
 
+  const CURRENCY_MAP = {
+    PL: "PLN",
+    CZ: "CZK",
+    DK: "DKK",
+    HU: "HUF",
+    IE: "EUR",
+    RO: "RON",
+    SE: "SEK"
+  };
+
   const SCENARIOS = {
     growth: {
       name: "Growth-led",
@@ -186,7 +196,7 @@
       text.includes("ineligible");
   };
 
-    const decisionGroup = row => {
+  const decisionGroup = row => {
     const eligibility = normalise(
       decisionOf(row) + " " + fxStatusOf(row)
     );
@@ -203,17 +213,12 @@
       get(row, ["campaign_action"])
     );
 
-    if (action.includes("campaign")) {
-      return "Campaign";
-    }
-
-    if (action.includes("reserve")) {
-      return "Reserve";
-    }
+    if (action.includes("campaign")) return "Campaign";
+    if (action.includes("reserve")) return "Reserve";
 
     return "Unclassified";
   };
-  
+
   const sortedByScore = rows =>
     [...rows].sort((a, b) =>
       (scoreOf(b) ?? -Infinity) - (scoreOf(a) ?? -Infinity)
@@ -280,7 +285,7 @@
   };
 
   // ------------------------------------------------------------
-  // Load the published data
+  // Load published project data
   // ------------------------------------------------------------
 
   async function loadData() {
@@ -413,6 +418,8 @@
           <button class="na-chip">Explain Poland Agriculture</button>
           <button class="na-chip">Show all market decisions</button>
           <button class="na-chip">Summarise FX risks</button>
+          <button class="na-chip">Why is Romania on hold?</button>
+          <button class="na-chip">Why is Denmark treated differently?</button>
           <button class="na-chip">What are the main insights?</button>
         </div>
 
@@ -447,7 +454,7 @@
     const sensitivity = data.sensitivity || [];
 
     // ----------------------------------------------------------
-    // Market lookup and explanations
+    // Market lookup
     // ----------------------------------------------------------
 
     function findMarket(countryCode, industryKeyword) {
@@ -460,7 +467,9 @@
     }
 
     function explainMarket(row) {
-      if (!row) return "I could not find that market in the published Market_Decisions data.";
+      if (!row) {
+        return "I could not find that market in the published Market_Decisions data.";
+      }
 
       const score = scoreOf(row);
       const destinations = destinationsOf(row);
@@ -510,6 +519,190 @@
     }
 
     // ----------------------------------------------------------
+    // FX data lookup and explanations
+    // ----------------------------------------------------------
+
+    function fxRowForCountry(countryCode) {
+      const currency = CURRENCY_MAP[countryCode];
+
+      return fx.find(row =>
+        get(row, ["currency", "currency_code"]).toUpperCase() === currency
+      );
+    }
+
+    function explainFxCountry(countryCode) {
+      const currency = CURRENCY_MAP[countryCode];
+      const country = COUNTRY_NAMES[countryCode];
+
+      if (!currency || !country) {
+        return "I could not identify the country's currency.";
+      }
+
+      if (currency === "EUR") {
+        return country + " uses the euro, which is the project's EUR baseline. " +
+          "It is not subject to the foreign-currency depreciation trigger.";
+      }
+
+      const row = fxRowForCountry(countryCode);
+
+      if (!row) {
+        return "I could not find the published FX observation for " +
+          country + " (" + currency + "). Human verification is required.";
+      }
+
+      const status = get(row, [
+        "fx_status", "status", "decision", "review_status"
+      ]);
+
+      const date = get(row, [
+        "latest_rate_date", "observation_date", "time_period",
+        "snapshot_date", "date"
+      ]);
+
+      const localPerEUR = number(get(row, [
+        "local_per_eur", "local_currency_per_eur",
+        "rate_local_per_eur", "latest_rate_local_per_eur",
+        "obs_value", "local_per_EUR"
+      ]));
+
+      const eurPerLocal = number(get(row, [
+        "EUR_per_local_currency", "eur_per_local_currency",
+        "latest_eur_per_local", "eur_per_local"
+      ]));
+
+      const threshold = number(get(row, [
+        "historical_10th_percentile_EUR_per_local",
+        "historical_10th_percentile_eur_per_local",
+        "p10_eur_per_local", "p10_threshold"
+      ]));
+
+      const age = number(get(row, [
+        "rate_age_working_days", "rate_age_days",
+        "working_day_age"
+      ]));
+
+      const countryMarkets = markets.filter(r =>
+        reporterOf(r) === countryCode
+      );
+
+      const heldMarkets = countryMarkets.filter(isHeld);
+
+      let explanation =
+        country.toUpperCase() + " — FX DECISION EXPLANATION\n\n" +
+        "Currency: " + currency + "\n" +
+        "Latest observation: " + (date || "Not available") + "\n" +
+        "FX status: " + (status || "Not available") + "\n";
+
+      if (localPerEUR !== null) {
+        explanation += "Exchange rate: " +
+          localPerEUR.toFixed(4) + " " + currency + " per EUR\n";
+      }
+
+      if (eurPerLocal !== null) {
+        explanation += "EUR per unit of local currency: " +
+          eurPerLocal.toFixed(6) + "\n";
+      }
+
+      if (threshold !== null) {
+        explanation += "Historical 10th-percentile threshold: " +
+          threshold.toFixed(6) + " EUR per local currency\n";
+      }
+
+      if (age !== null) {
+        explanation += "Rate age: " + age + " working day(s)\n";
+      }
+
+      explanation += "\n";
+
+      const exceptional =
+        normalise(status).includes("exceptional") ||
+        (eurPerLocal !== null &&
+         threshold !== null &&
+         eurPerLocal < threshold);
+
+      if (currency === "DKK") {
+        explanation +=
+          "DENMARK'S SPECIAL TREATMENT\n\n" +
+          "The Danish krone is maintained within a narrow band against " +
+          "the euro. The 2015–2024 ECB daily benchmark showed a " +
+          "median-to-10th-percentile gap of approximately 0.2157%. " +
+          "Therefore, DKK is monitored but excluded from the exceptional " +
+          "depreciation trigger. This avoids treating small movements " +
+          "within its euro-linked exchange-rate arrangement as an " +
+          "exceptional event.\n\n";
+      } else if (exceptional) {
+        explanation +=
+          "WHY THE FX REVIEW WAS TRIGGERED\n\n" +
+          "The EUR value of one unit of " + currency +
+          " is below its historical 10th-percentile threshold. " +
+          "This indicates exceptional weakness relative to the " +
+          "2015–2024 ECB daily reference-rate benchmark.\n\n";
+      } else if (normalise(status).includes("stale")) {
+        explanation +=
+          "The latest available exchange-rate observation is stale. " +
+          "The project requires human review when the rate is more " +
+          "than three working days old.\n\n";
+      } else {
+        explanation +=
+          "The published FX status does not show an exceptional " +
+          "depreciation trigger. The currency remains within the " +
+          "project's historical monitoring rule.\n\n";
+      }
+
+      if (exceptional) {
+        explanation +=
+          "BUSINESS IMPLICATION\n\n" +
+          "If exhibition space is priced in euros, a weaker local " +
+          "currency means local exhibitors need more of their own " +
+          "currency to pay the same euro-denominated price. This may " +
+          "reduce affordability and increase commercial risk for " +
+          "exhibitor acquisition.\n\n";
+      }
+
+      explanation +=
+        "DECISION IMPACT\n\n" +
+        heldMarkets.length + " of " + countryMarkets.length +
+        " " + country + " country–industry markets are currently held " +
+        "for human review. The same economy-level FX control is applied " +
+        "consistently across all 16 industry clusters.\n\n" +
+        "Hold is a safeguard, not a permanent rejection. The commercial " +
+        "scores remain visible, and the markets can be reconsidered " +
+        "after human review of the currency and commercial conditions.\n\n" +
+        "Important: Trade exports are an opportunity proxy; they do not " +
+        "confirm willingness or ability to exhibit.";
+
+      return explanation;
+    }
+
+    function fxAnswer() {
+      if (!fx.length) {
+        return "The published FX sheet contains no readable rows.";
+      }
+
+      return "LATEST PUBLISHED FX CHECKS\n\n" +
+        fx.map(row => {
+          const country = get(row, [
+            "country", "reporter", "country_name", "economy"
+          ]);
+          const currency = get(row, ["currency", "currency_code"]);
+          const status = get(row, [
+            "fx_status", "status", "decision", "review_status"
+          ]);
+          const date = get(row, [
+            "snapshot_date", "date", "time_period",
+            "observation_date", "latest_rate_date"
+          ]);
+
+          return "• " + (country || currency || "Currency") +
+            (currency ? " (" + currency + ")" : "") +
+            ": " + (status || "Status not found") +
+            (date ? " — " + date : "");
+        }).join("\n") +
+        "\n\nA review flag triggers human review. It does not mean " +
+        "the market has no commercial potential.";
+    }
+
+    // ----------------------------------------------------------
     // Top three eligible markets
     // ----------------------------------------------------------
 
@@ -531,8 +724,9 @@
           "   Destination reach: " +
           (destinationsOf(row) ?? "Not available")
         ).join("\n\n") +
-        "\n\nThese are the highest-scoring markets not marked for FX or human review. " +
-        "Trade exports are a proxy for commercial opportunity, not proof of exhibitor demand.";
+        "\n\nThese are the highest-scoring markets not marked for FX " +
+        "or human review. Trade exports are a proxy for commercial " +
+        "opportunity, not proof of exhibitor demand.";
     }
 
     // ----------------------------------------------------------
@@ -548,8 +742,7 @@
       };
 
       markets.forEach(row => {
-        const group = decisionGroup(row);
-        groups[group].push(row);
+        groups[decisionGroup(row)].push(row);
       });
 
       const summary =
@@ -557,7 +750,8 @@
         "Total market records: " + markets.length + "\n" +
         "Campaign: " + groups.Campaign.length + "\n" +
         "Reserve: " + groups.Reserve.length + "\n" +
-        "Hold for human review: " + groups["Hold for human review"].length +
+        "Hold for human review: " +
+        groups["Hold for human review"].length +
         "\nUnclassified: " + groups.Unclassified.length;
 
       const detail = Object.entries(groups)
@@ -573,35 +767,6 @@
 
       return summary + detail +
         "\n\nHold means human review is required; it is not a permanent rejection of the market.";
-    }
-
-    // ----------------------------------------------------------
-    // FX summary
-    // ----------------------------------------------------------
-
-    function fxAnswer() {
-      if (!fx.length) return "The published FX sheet contains no readable rows.";
-
-      return "LATEST PUBLISHED FX CHECKS\n\n" +
-        fx.map(row => {
-          const country = get(row, [
-            "country", "reporter", "country_name", "economy"
-          ]);
-          const currency = get(row, ["currency", "currency_code"]);
-          const status = get(row, [
-            "fx_status", "status", "decision", "review_status"
-          ]);
-          const date = get(row, [
-            "snapshot_date", "date", "time_period",
-            "observation_date", "latest_rate_date"
-          ]);
-
-          return "• " + (country || currency || "Currency") +
-            (currency ? " (" + currency + ")" : "") +
-            ": " + (status || "Status not found") +
-            (date ? " — " + date : "");
-        }).join("\n") +
-        "\n\nA review flag triggers human review. It does not mean the market has no commercial potential.";
     }
 
     // ----------------------------------------------------------
@@ -653,7 +818,8 @@
               `${i + 1}. ${v.name}: ${v.destinations}`
             ).join("\n")
           : "Destination data unavailable.") +
-        "\n\nDestination reach counts countries and territories with positive exports; it does not count confirmed buyers.";
+        "\n\nDestination reach counts countries and territories with " +
+        "positive exports; it does not count confirmed buyers.";
     }
 
     // ----------------------------------------------------------
@@ -671,7 +837,9 @@
       } else if (q.includes("reach")) {
         scenario = SCENARIOS.reach;
       } else {
-        return "The project tested three alternative weighting scenarios: growth-led, scale-led and reach-led. Please specify which scenario you want to examine.";
+        return "The project tested three alternative weighting scenarios: " +
+          "growth-led, scale-led and reach-led. Please specify which scenario " +
+          "you want to examine.";
       }
 
       return scenario.name.toUpperCase() +
@@ -681,8 +849,9 @@
           `${i + 1}. ${COUNTRY_NAMES[r[0]]} — ${r[1]}\n` +
           "   Scenario score: " + r[2].toFixed(2)
         ).join("\n\n") +
-        "\n\nThese figures are precomputed from the validated sensitivity analysis, not recalculated live. " +
-        "The published sensitivity sheet contains the supporting scenario analysis.";
+        "\n\nThese figures are precomputed from the validated sensitivity " +
+        "analysis, not recalculated live. The published sensitivity sheet " +
+        "contains the supporting scenario analysis.";
     }
 
     // ----------------------------------------------------------
@@ -696,21 +865,37 @@
       if (!q) return "Please enter a question.";
 
       if (/^(hi|hello|hey)\b/.test(q)) {
-        return "Hello. I can explain market priorities, all 112 market decisions, export trends, destination reach, FX checks and the tested weighting scenarios. What would you like to examine?";
+        return "Hello. I can explain market priorities, all 112 market " +
+          "decisions, export trends, destination reach, FX checks and " +
+          "the tested weighting scenarios. What would you like to examine?";
+      }
+
+      const countryCode = findCountryCode(q);
+
+      // Country-specific FX and hold explanations.
+      if (
+        countryCode &&
+        (
+          q.includes("why") ||
+          q.includes("explain") ||
+          q.includes("hold") ||
+          q.includes("review") ||
+          q.includes("currency")
+        )
+      ) {
+        return explainFxCountry(countryCode);
       }
 
       // Specific Poland Agriculture explanation.
       if (
         (q.includes("why") || q.includes("explain")) &&
-        (nq.includes("poland") || /\bpl\b/i.test(q)) &&
+        countryCode === "PL" &&
         (nq.includes("agriculture") || nq.includes("food"))
       ) {
-        return explainMarket(
-          findMarket("PL", "agriculture")
-        );
+        return explainMarket(findMarket("PL", "agriculture"));
       }
 
-      // Sensitivity questions are routed before general ranking questions.
+      // Sensitivity questions.
       if (
         q.includes("growth-led") ||
         q.includes("growth led") ||
@@ -741,17 +926,24 @@
         return allDecisionsAnswer();
       }
 
-      // FX questions.
+      // Specific FX questions.
       if (
         q.includes("fx") ||
         q.includes("currency") ||
         q.includes("exchange rate") ||
-        q.includes("depreciation")
+        q.includes("depreciation") ||
+        q.includes("weak currency") ||
+        q.includes("weaker currency") ||
+        q.includes("currency risk")
       ) {
+        if (countryCode) {
+          return explainFxCountry(countryCode);
+        }
+
         return fxAnswer();
       }
 
-            // Dataset insight questions.
+      // Dataset insights.
       if (
         q.includes("insight") ||
         q.includes("trend") ||
@@ -767,7 +959,7 @@
       ) {
         return insightsAnswer();
       }
-      
+
       // General top-ranking questions.
       if (
         q.includes("top three") ||
@@ -781,9 +973,7 @@
         return topThreeAnswer();
       }
 
-      // Specific market lookup.
-      const countryCode = findCountryCode(q);
-
+      // Specific country-industry market lookup.
       if (countryCode) {
         const industryTerms = [
           "agriculture",
@@ -815,13 +1005,12 @@
           "personal care"
         ];
 
-        const term = industryTerms.find(word => nq.includes(normalise(word)));
+        const term = industryTerms.find(word =>
+          nq.includes(normalise(word))
+        );
 
         if (term) {
-          const row = markets.find(r =>
-            reporterOf(r) === countryCode &&
-            normalise(industryOf(r)).includes(normalise(term))
-          );
+          const row = findMarket(countryCode, term);
 
           if (row) return explainMarket(row);
         }
@@ -834,19 +1023,23 @@
         q.includes("what if") ||
         q.includes("scenario")
       ) {
-        return "The project tested baseline, growth-led, scale-led and reach-led weighting scenarios. " +
-          "The baseline weights are 40% scale, 35% growth and 25% destination reach. " +
-          "The sensitivity data contains " + sensitivity.length +
-          " published records. Ask specifically for the growth-led, scale-led or reach-led scenario to see its validated top three.";
+        return "The project tested baseline, growth-led, scale-led and " +
+          "reach-led weighting scenarios. The baseline weights are " +
+          "40% scale, 35% growth and 25% destination reach. The sensitivity " +
+          "data contains " + sensitivity.length +
+          " published records. Ask specifically for the growth-led, " +
+          "scale-led or reach-led scenario to see its validated top three.";
       }
 
       return "I can answer questions using the published NativExpo project data about:\n\n" +
         "• The 112 country–industry markets and their decisions\n" +
         "• Export values, recent growth and destination reach\n" +
         "• Priority scores and market rankings\n" +
-        "• FX review flags\n" +
+        "• FX review flags and country-level explanations\n" +
         "• Growth-led, scale-led and reach-led scenarios\n\n" +
-        "I cannot reliably answer unrelated questions or make claims unsupported by the project data. Try asking about a specific country and industry.";
+        "I cannot reliably answer unrelated questions or make claims " +
+        "unsupported by the project data. Try asking about a specific " +
+        "country and industry.";
     }
 
     // ----------------------------------------------------------
@@ -858,7 +1051,10 @@
 
       if (!messages.children.length) {
         add(
-          "Welcome. I use published NativExpo project data to explain market priorities, export trends, destination reach, FX checks and tested scenarios. This is a rule-based decision assistant, not a generative AI chatbot."
+          "Welcome. I use published NativExpo project data to explain " +
+          "market priorities, export trends, destination reach, FX checks " +
+          "and tested scenarios. This is a rule-based decision assistant, " +
+          "not a generative AI chatbot."
         );
       }
 
