@@ -751,10 +751,58 @@ async function fetchCSV(url) {
   EUR is a baseline currency and does not require conversion.
   Six non-euro currencies are assessed against the published threshold.
 */
+
 function calculateFXStatus(record, currency) {
   if (currency === "EUR" || record?.currency === "EUR") {
     return "EUR baseline";
   }
+
+  if (!record) {
+    return "Missing FX data — review";
+  }
+
+  const rate = numberValue(record.EUR_per_local_currency);
+
+  const threshold = numberValue(
+    record.historical_10th_percentile_EUR_per_local
+  );
+
+  // Prefer the corrected working-day field.
+  const age = numberValue(
+    record.rate_age_working_days ?? record.rate_age_days
+  );
+
+  if (
+    rate === null ||
+    age === null ||
+    rate <= 0 ||
+    age < 0
+  ) {
+    return "Invalid FX data — review";
+  }
+
+  // More than three working days old requires review.
+  if (age > 3) {
+    return "Stale FX data — review";
+  }
+
+  // Denmark's narrow euro peg is excluded from the
+  // exceptional depreciation trigger.
+  if (currency === "DKK") {
+    return "Within historical range — DKK trigger excluded";
+  }
+
+  if (threshold === null || threshold <= 0) {
+    return "Invalid FX threshold — review";
+  }
+
+  if (rate < threshold) {
+    return "Exceptional depreciation — review";
+  }
+
+  return "Within historical range";
+}
+
 
   if (!record) return "Missing FX data — review";
 
@@ -794,9 +842,11 @@ function buildDecisionData(markets, fx) {
       currency
     );
 
-    const eligible =
-      fxStatus === "EUR baseline" ||
-      fxStatus === "Within historical range";
+    const eligible = [
+  "EUR baseline",
+  "Within historical range",
+  "Within historical range — DKK trigger excluded"
+].includes(fxStatus);
 
     return {
       ...m,
