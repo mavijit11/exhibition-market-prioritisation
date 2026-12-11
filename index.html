@@ -1302,7 +1302,9 @@ function renderFX() {
         <td>${numberValue(r.local_currency_per_eur) ?? "—"}</td>
         <td>${numberValue(r.EUR_per_local_currency)?.toFixed(8) ?? "—"}</td>
         <td>${numberValue(r.historical_10th_percentile_EUR_per_local)?.toFixed(8) ?? "—"}</td>
-        <td>${numberValue(r.rate_age_days) ?? "—"}</td>
+        <td>${numberValue(
+  r.rate_age_working_days ?? r.rate_age_days
+) ?? "—"}</td>
         <td>${statusHTML}</td>
       </tr>`;
     }).join("")}</tbody></table></div>`;
