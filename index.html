@@ -804,31 +804,6 @@ function calculateFXStatus(record, currency) {
 }
 
 
-  if (!record) return "Missing FX data — review";
-
-  const rate = numberValue(record.EUR_per_local_currency);
-  const threshold = numberValue(
-    record.historical_10th_percentile_EUR_per_local
-  );
-  const age = numberValue(record.rate_age_days);
-
-  if (
-    rate === null ||
-    threshold === null ||
-    age === null ||
-    rate <= 0 ||
-    threshold <= 0 ||
-    age < 0
-  ) {
-    return "Invalid FX data — review";
-  }
-
-  if (age > 5) return "Stale FX data — review";
-  if (rate < threshold) return "Exceptional depreciation — review";
-
-  return "Within historical range";
-}
-
 function buildDecisionData(markets, fx) {
   const fxMap = new Map(
     fx.map(row => [row.currency, row])
@@ -851,7 +826,9 @@ function buildDecisionData(markets, fx) {
     return {
       ...m,
       exports_2024_eur: numberValue(m.exports_2024_eur),
-      recent_growth_pct: numberValue(m["recent_growth_pct (%)"]),
+     recent_growth_pct: numberValue(
+  m.recent_growth_pct ?? m["recent_growth_pct (%)"]
+),
       destinations_2024: numberValue(m.destinations_2024),
       priority_score: numberValue(m.priority_score),
       scale_score: numberValue(m.scale_score),
