@@ -538,6 +538,320 @@ table tbody tr{
 table tbody tr:hover{
   background:#f4f2e9;
 }
+
+/* NATIVEXPO — LUXURY EXHIBITION-TECH REDESIGN */
+:root{
+  --navy:#101C35;
+  --navy2:#182B4D;
+  --navy3:#263D68;
+  --gold:#C7A66A;
+  --gold-light:#F0D99D;
+  --cream:#F1F4FA;
+  --paper:#FFFFFF;
+  --ink:#19243A;
+  --muted:#65718A;
+  --line:#E0E6F0;
+  --teal:#08A6A6;
+  --green:#16866C;
+  --amber:#C68A32;
+  --red:#C94F65;
+  --shadow:0 15px 40px rgba(20,35,65,.10);
+}
+
+body{
+  background:#F1F4FA;
+  color:#19243A;
+  font-size:16px;
+  line-height:1.7;
+}
+
+.topbar{
+  background:rgba(12,23,45,.97);
+  border-bottom:1px solid rgba(199,166,106,.35);
+  box-shadow:0 8px 30px rgba(0,0,0,.18);
+}
+.brand{font-size:20px;letter-spacing:3px}
+.brand small{color:#E8C77F}
+.nav-links{gap:27px}
+.nav-links a{font-size:13px;font-weight:600}
+.nav-links a:hover{color:#53D8D0}
+.nav-mark{
+  border-color:#C7A66A;
+  background:linear-gradient(120deg,rgba(199,166,106,.18),rgba(112,71,217,.18));
+  padding:12px 16px;
+}
+
+.hero{
+  min-height:650px;
+  background:
+    linear-gradient(90deg,rgba(7,15,34,.96) 0%,rgba(9,20,45,.82) 37%,rgba(10,20,42,.25) 75%,rgba(10,20,42,.12) 100%),
+    linear-gradient(0deg,rgba(8,17,37,.65),transparent 55%),
+    url("Global%20Exhibition%20Opportunity.png");
+  background-size:cover;
+  background-position:center 48%;
+  border-bottom:4px solid transparent;
+  border-image:linear-gradient(90deg,#08A6A6,#7047D9,#D94F9A,#C7A66A) 1;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 82% 25%,rgba(112,71,217,.20),transparent 32%),
+    radial-gradient(circle at 70% 80%,rgba(8,166,166,.16),transparent 30%);
+}
+.hero-inner{padding:105px 0 75px}
+.hero .eyebrow{
+  color:#F0D99D;
+  font-size:13px;
+  letter-spacing:3px;
+}
+.hero h1{
+  font-size:clamp(54px,7vw,94px);
+  line-height:1.04;
+  max-width:900px;
+  text-shadow:0 5px 25px rgba(0,0,0,.25);
+}
+.hero h1 em{
+  background:linear-gradient(90deg,#F0D99D,#E5A9D7,#8DE4DC);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-copy{
+  color:#E2E9F7;
+  font-size:19px;
+  max-width:720px;
+}
+.hero-meta{
+  border-top:1px solid rgba(255,255,255,.25);
+  gap:42px;
+}
+.hero-meta div{font-size:13px;color:#D9E3F3}
+.hero-meta strong{font-size:21px;color:#F0D99D}
+
+section{padding:88px 0}
+#overview{background:linear-gradient(180deg,#F1F4FA,#FFFFFF)}
+#markets{background:#F1F4FA}
+#scenario{background:linear-gradient(135deg,#F5F2FC,#EEF6FA)}
+#method{background:#FFFFFF}
+
+.kicker{
+  color:#7047D9;
+  font-size:12px;
+  letter-spacing:2.5px;
+}
+.section-head h2{
+  color:#142746;
+  font-size:clamp(36px,4vw,54px);
+}
+.section-intro{font-size:16px;line-height:1.8}
+.section-line{background:linear-gradient(90deg,#08A6A6,#7047D9,#D94F9A,#C7A66A);height:3px}
+
+.btn{
+  background:linear-gradient(110deg,#2456D8,#7047D9);
+  border:0;
+  border-radius:7px;
+  padding:15px 23px;
+  font-size:12px;
+  box-shadow:0 8px 20px rgba(66,75,190,.22);
+}
+.btn:hover{
+  background:linear-gradient(110deg,#7047D9,#D94F9A);
+  transform:translateY(-2px);
+}
+
+.kpis{
+  gap:16px;
+  border:0;
+  margin:38px 0;
+}
+.kpi{
+  background:white;
+  border:1px solid #E1E7F1!important;
+  border-radius:13px;
+  padding:27px;
+  min-height:165px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.kpi:before{
+  display:block;
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,#2456D8,#7047D9,#08A6A6);
+}
+.kpi:nth-child(2):before{background:linear-gradient(90deg,#08A6A6,#39C6AE)}
+.kpi:nth-child(3):before{background:linear-gradient(90deg,#D94F9A,#E6A1B8)}
+.kpi:nth-child(4):before{background:linear-gradient(90deg,#C7A66A,#F0D99D)}
+.kpi-label{font-size:12px;color:#65718A}
+.kpi-value{font-size:52px;color:#182B4D;margin:12px 0}
+.kpi-note{font-size:14px}
+
+.panel{
+  background:#FFFFFF;
+  border:1px solid #E1E7F1;
+  border-radius:14px;
+  padding:30px;
+  box-shadow:var(--shadow);
+}
+.panel h3{font-size:26px;color:#172B4C}
+.panel-subtitle{font-size:14px}
+.pill{
+  border-radius:20px;
+  background:#E2F7F1;
+  color:#087B66;
+  border-color:#BDE9DA;
+  font-size:11px;
+}
+.pill.hold{background:#FFF1DE;color:#A36517;border-color:#F3D5A9}
+.pill.neutral{background:#EEF1F7;color:#5E6B83;border-color:#DDE3EE}
+
+table{min-width:900px}
+th{
+  background:#182B4D;
+  color:#FFFFFF;
+  font-size:11px;
+  padding:16px 13px;
+}
+td{
+  font-size:14px;
+  padding:17px 13px;
+  border-color:#E8ECF3;
+}
+tbody tr:nth-child(even){background:#F7F9FD}
+tbody tr:hover{background:#EAF1FF}
+td strong,.table-country{color:#1B3E75}
+.tag{border-radius:20px;font-size:10px}
+.tag.hold{background:#FFF0E1;color:#A36517}
+.tag.reserve{background:#EEF1F7;color:#5E6B83}
+
+.filters input,.filters select,.detail-select{
+  border-radius:8px;
+  border-color:#D7DFEC;
+  font-size:14px;
+  min-height:49px;
+}
+.filters input:focus,.filters select:focus,.detail-select:focus{
+  border-color:#7047D9;
+  box-shadow:0 0 0 3px rgba(112,71,217,.12);
+}
+
+.detail-card{
+  background:linear-gradient(135deg,#EEF2FC,#F5F0FC);
+  border:1px solid #DFE3F1;
+  border-radius:12px;
+}
+.detail-card h3{color:#263D68}
+.metric{
+  border-radius:9px;
+  border-color:#E0E6F0;
+}
+.metric strong{color:#2456D8;font-size:21px}
+
+.dark-section{
+  background:
+    radial-gradient(ellipse at 85% 15%,rgba(112,71,217,.25),transparent 35%),
+    radial-gradient(ellipse at 10% 85%,rgba(8,166,166,.18),transparent 35%),
+    linear-gradient(125deg,#101C35,#1A2D50 65%,#241C49);
+  color:white;
+}
+.dark-section .section-head h2{color:#FFFFFF}
+.dark-section .section-intro{color:#C7D4E9}
+.dark-section .kicker{color:#F0D99D}
+.fx-card{
+  background:linear-gradient(145deg,#213B66,#172846);
+  border:1px solid rgba(140,165,220,.28);
+  border-radius:12px;
+  box-shadow:0 12px 28px rgba(0,0,0,.16);
+}
+.fx-card:nth-child(2){background:linear-gradient(145deg,#155C68,#15364F)}
+.fx-card:nth-child(3){background:linear-gradient(145deg,#563A83,#29274F)}
+.fx-card:nth-child(4){background:linear-gradient(145deg,#71405F,#382B50)}
+.fx-card strong{color:#F0D99D;font-size:30px}
+.dark-section .panel{
+  background:rgba(255,255,255,.08);
+  border-color:rgba(255,255,255,.17);
+  border-radius:14px;
+}
+.dark-section .panel h3{color:#FFFFFF}
+.dark-section .panel-subtitle{color:#C7D4E9}
+.dark-section th{background:#30466D;color:#FFFFFF}
+.dark-section td{color:#E4EAF5;border-color:#3C5075}
+.dark-section tbody tr:hover{background:#30466D}
+
+.scenario-controls{
+  background:#FFFFFF;
+  border:1px solid #E0E6F0;
+  border-radius:14px;
+  box-shadow:var(--shadow);
+}
+.weight-top label{font-size:15px;color:#263D68}
+.weight-input{border-radius:7px;border-color:#D6DEEC}
+.normalised{background:#EEF2FA;border-radius:8px}
+.scenario-result{
+  background:
+    radial-gradient(circle at 90% 10%,rgba(217,79,154,.25),transparent 35%),
+    linear-gradient(145deg,#182B4D,#35265E);
+  border:1px solid rgba(199,166,106,.35);
+  border-radius:14px;
+  box-shadow:0 15px 35px rgba(25,35,75,.18);
+}
+.scenario-result h3{font-size:32px}
+.scenario-item{border-color:rgba(255,255,255,.18)}
+.scenario-item span{color:#F0D99D}
+.secondary-btn{
+  border-radius:7px;
+  border-color:#C7A66A;
+  color:#263D68;
+}
+
+.method-card{
+  background:linear-gradient(145deg,#FFFFFF,#F2F5FB);
+  border:1px solid #E0E6F0;
+  border-radius:12px;
+  box-shadow:0 8px 24px rgba(20,35,65,.06);
+}
+.method-card .method-no{
+  background:linear-gradient(90deg,#2456D8,#7047D9,#08A6A6);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  font-size:38px;
+}
+.method-card h3{font-size:17px;color:#263D68}
+.method-card p{font-size:14px}
+.method-note{
+  background:#EEF2FA;
+  border-left:4px solid #7047D9;
+  border-radius:0 9px 9px 0;
+  color:#4E5E78;
+  font-size:14px;
+}
+
+footer{
+  background:linear-gradient(110deg,#0C172D,#1D2850,#30234F);
+  border-top:3px solid transparent;
+  border-image:linear-gradient(90deg,#08A6A6,#7047D9,#D94F9A,#C7A66A) 1;
+}
+footer strong{color:#F0D99D}
+
+@media(max-width:700px){
+  section{padding:58px 0}
+  .hero{min-height:570px}
+  .hero-inner{padding:75px 0 55px}
+  .hero h1{font-size:clamp(43px,11vw,60px)}
+  .hero-copy{font-size:16px}
+  .hero-meta{gap:20px}
+  .hero-meta strong{font-size:18px}
+  .kpis{gap:12px}
+  .kpi{min-height:135px;padding:22px}
+  .kpi-value{font-size:42px}
+  .panel{padding:19px}
+}
+
 </style>
 </head>
 
