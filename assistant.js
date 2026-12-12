@@ -111,27 +111,88 @@
         function topThreeAnswer(){const eligible=sortedByScore(markets.filter(row=>!isHeld(row)&&scoreOf(row)!==null)).slice(0,3);if(eligible.length!==3)return"I could not verify three eligible markets from the published data.";return"TOP THREE ELIGIBLE MARKETS\n\n"+eligible.map((row,i)=>(i+1)+". "+marketName(row)+"\n   Priority score: "+scoreOf(row).toFixed(2)+"\n   2024 exports: "+money(exportsOf(row))+"\n   Recent growth: "+pct(growthOf(row))+"\n   Destination reach: "+(destinationsOf(row)??"Not available")).join("\n\n")+"\n\nThese are the highest-scoring markets not marked for human review. Trade exports are a proxy for commercial opportunity, not proof of exhibitor demand.";}
     function allDecisionsAnswer(){const groups={Campaign:[],Reserve:[],"Hold for human review":[],Unclassified:[]};markets.forEach(row=>groups[decisionGroup(row)].push(row));const out="ALL MARKET DECISIONS\n\nTotal market records: "+markets.length+"\nCampaign: "+groups.Campaign.length+"\nReserve: "+groups.Reserve.length+"\nHold for human review: "+groups["Hold for human review"].length+"\nUnclassified: "+groups.Unclassified.length;const details=Object.entries(groups).filter(([,rows])=>rows.length).map(([label,rows])=>"\n\n"+label.toUpperCase()+"\n"+sortedByScore(rows).map(row=>marketName(row)+" | Score: "+(scoreOf(row)===null?"N/A":scoreOf(row).toFixed(2))).join("\n")).join("");return out+details+"\n\nHold means human review is required; it is not a permanent rejection of the market.";}
     function insightsAnswer(question){const q=normalise(question),rows=markets.map(row=>({row,name:marketName(row),growth:growthOf(row),exports:exportsOf(row),destinations:destinationsOf(row),score:scoreOf(row)}));let key="growth";if(q.includes("export")||q.includes("largest")||q.includes("scale"))key="exports";if(q.includes("destination")||q.includes("reach"))key="destinations";if(q.includes("growth")||q.includes("fastest"))key="growth";const sorted=rows.filter(v=>v[key]!==null).sort((a,b)=>b[key]-a[key]).slice(0,5),label=key==="growth"?"HIGHEST RECENT GROWTH":key==="exports"?"LARGEST 2024 EXPORT VALUES":"WIDEST DESTINATION REACH",format=key==="growth"?v=>pct(v):key==="exports"?v=>money(v):v=>String(v)+" countries and territories";if(!sorted.length)return"The requested metric is not available in the published market data.";return label+"\n\n"+sorted.map((v,i)=>(i+1)+". "+v.name+": "+format(v[key])).join("\n")+"\n\nThese are descriptive rankings from the published 112-market dataset. Destination reach counts partner countries and territories with positive exports, not confirmed buyers.";}
-    function scenarioAnswer(question){const q=normalise(question);let scenario=null;if(q.includes("growth"))scenario=SCENARIOS.growth;else if(q.includes("scale"))scenario=SCENARIOS.scale;else if(q.includes("reach"))scenario=SCENARIOS.reach;if(!scenario)return"The project tested growth-led, scale-led and reach-led alternatives. Please specify which weighting scenario you want to examine.";return scenario.name.toUpperCase()+" SCENARIO\nWeights: "+scenario.weights+"\n\nValidated top three:\n\n"+scenario.rows.map((r,i)=>(i+1)+". "+COUNTRY_NAMES[r[0]]+" — "+r[1]+"\n   Scenario score: "+r[2].toFixed(2)).join("\n\n")+"\n\nThese figures are precomputed from the validated sensitivity analysis, not recalculated live. The published sensitivity sheet contains supporting analysis.";}
-    function methodologyAnswer(){return"BASELINE PRIORITISATION METHODOLOGY\n\nThe baseline priority score combines three dimensions:\n• Export scale: 40%\n• Recent growth: 35%\n• Destination reach: 25%\n\nRecent growth compares the 2022–2024 mean with the 2019–2021 mean. Destination reach counts partner countries and territories with positive exports in 2024. The resulting score ranks country–industry opportunities.\n\nThe model supports a weekly selection of three campaign markets. FX controls operate separately as economy-level safeguards. Trade exports are an opportunity proxy, not confirmed exhibitor demand.";}
+    function plnDepreciationScenarioAnswer(){
+  const polishMarkets=markets.filter(row=>reporterOf(row)==="PL");
+  const remaining=markets.filter(row=>reporterOf(row)!=="PL"&&!isHeld(row)&&scoreOf(row)!==null);
+  const topThree=sortedByScore(remaining).slice(0,3);
 
+  if(polishMarkets.length!==16||remaining.length!==80||topThree.length!==3){
+    return "The hypothetical PLN depreciation simulation could not be validated against the expected 112-market dataset. Please check the published market data.";
+  }
+
+  return "HYPOTHETICAL PLN DEPRECIATION SCENARIO\n\n"+
+    "Assumption: Poland experiences exceptional currency depreciation and all 16 Polish country–industry markets are placed on hold for human review.\n\n"+
+    "Simulation results:\n"+
+    "• Polish markets held: 16\n"+
+    "• Remaining eligible markets: 80\n"+
+    "• Campaign slots available: 3\n\n"+
+    "REALLOCATED CAMPAIGN SHORTLIST\n\n"+
+    topThree.map((row,i)=>(i+1)+". "+marketName(row)+
+      "\n   Priority score: "+scoreOf(row).toFixed(2)).join("\n\n")+
+    "\n\nThis is a hypothetical controlled-change simulation, not a live FX event. The existing baseline scores are retained; Polish markets are excluded from campaign eligibility in this scenario.\n\n"+
+    "Trade exports are an opportunity proxy, not confirmed exhibitor demand.";
+}    
     function answer(question){
-      const q=String(question||"").trim(),nq=normalise(q);if(!q)return"Please enter a question.";
-      if(/^(hi|hello|hey|good morning|good afternoon)\b/i.test(q))return"Hello. I can explain market priorities, all 112 decisions, export growth, destination reach, FX checks and the tested weighting scenarios. What would you like to examine?";
-      // Freshness questions must be handled before the general FX and country routes.
-          if(nq.includes("stale")||nq.includes("freshness")||nq.includes("workingday")||nq.includes("rateage")||nq.includes("olderthan3")||nq.includes("morethan3")||nq.includes("howoldaretherates")||nq.includes("howfresh"))return freshnessAnswer();
-      const code=findCountryCode(q),industry=findIndustryTerm(q);
-      if(code&&industry&&(nq.includes("explain")||nq.includes("why")||nq.includes("market")||nq.includes("score")||nq.includes("rank")||nq.includes("tellme")||nq.includes("show"))){const row=findMarket(code,industry);if(row)return explainMarket(row);}
-      if(nq.includes("allmarket")||nq.includes("everymarket")||nq.includes("112market")||nq.includes("all112")||nq.includes("marketdecisions")||nq.includes("decisionstatus")||nq.includes("whichmarketsshould")||nq.includes("whatshouldwedoforall"))return allDecisionsAnswer();
-      if(nq.includes("topthree")||nq.includes("top3")||nq.includes("highestranked")||nq.includes("highestpriority")||nq.includes("showthetop")||nq.includes("prioritymarkets")||nq.includes("campaignshortlist")||nq.includes("campaign"))return topThreeAnswer();
-      if(nq.includes("growthled")||nq.includes("scaleled")||nq.includes("reachled")||nq.includes("sensitivity")||nq.includes("scenario")||nq.includes("whatif")||nq.includes("moreweighttogrowth")||nq.includes("moreweighttoscale")||nq.includes("moreweighttoreach"))return scenarioAnswer(q);
-      if(nq.includes("fx")||nq.includes("currency")||nq.includes("exchangerate")||nq.includes("depreciation")||nq.includes("weakcurrency")||nq.includes("currencyrisk"))return code?explainFxCountry(code):fxAnswer();
-      if(code&&(nq.includes("why")||nq.includes("explain")||nq.includes("hold")||nq.includes("review")||nq.includes("country")||nq.includes("status")))return explainFxCountry(code);
-      if(nq.includes("methodology")||nq.includes("howisthescore")||nq.includes("howdoyouscore")||nq.includes("weight")||nq.includes("whatdoesthescore")||nq.includes("scoring"))return methodologyAnswer();
-      if(nq.includes("fastestgrowth")||nq.includes("highestgrowth")||nq.includes("growth")||nq.includes("export")||nq.includes("largest")||nq.includes("destination")||nq.includes("reach")||nq.includes("insight")||nq.includes("trend")||nq.includes("biggestmarket")||nq.includes("whichmarketshave"))return insightsAnswer(q);
-      if(code&&industry){const row=findMarket(code,industry);if(row)return explainMarket(row);}
-      if(nq.includes("hold")||nq.includes("review")){const held=markets.filter(isHeld);return"HUMAN REVIEW SUMMARY\n\n"+held.length+" of "+markets.length+" markets are currently held for human review.\n\n"+(held.length?held.map(row=>marketName(row)+" | Score: "+(scoreOf(row)===null?"N/A":scoreOf(row).toFixed(2))).join("\n"):"No markets are currently held.")+"\n\nA hold is a safeguard, not a permanent rejection.";}
-      return"I can answer questions using the published NativExpo project data about:\n\n• The 112 country–industry markets and their decisions\n• Individual country–industry market scores\n• Export values, recent growth and destination reach\n• Priority scores and campaign rankings\n• FX review flags, freshness checks and country-level explanations\n• Growth-led, scale-led and reach-led scenarios\n\nI cannot reliably answer unrelated questions or make claims unsupported by the project data. Try: “Explain Poland Agriculture”, “Why is Romania on hold?”, “Are any FX rates stale?” or “Show the growth-led scenario”.";
-    }
+  const q=String(question||"").trim(),nq=normalise(q);
+  if(!q)return"Please enter a question.";
+
+  if(/^(hi|hello|hey|good morning|good afternoon)\b/i.test(q))
+    return"Hello. I can explain market priorities, all 112 decisions, export growth, destination reach, FX checks and the tested weighting scenarios. What would you like to examine?";
+
+  // Freshness questions take priority over general FX routes.
+  if(nq.includes("stale")||nq.includes("freshness")||nq.includes("workingday")||nq.includes("rateage")||nq.includes("olderthan3")||nq.includes("morethan3")||nq.includes("howoldaretherates")||nq.includes("howfresh"))
+    return freshnessAnswer();
+
+  // Detect the hypothetical PLN depreciation simulation BEFORE campaign routing.
+  const polishScenario =
+    (nq.includes("pln")||nq.includes("poland")||nq.includes("polish")) &&
+    (nq.includes("depreciation")||nq.includes("depreciate")||nq.includes("weaken")||nq.includes("weakens")||nq.includes("exceptional")||nq.includes("whatif")) &&
+    (nq.includes("campaign")||nq.includes("reallocat")||nq.includes("topthree")||nq.includes("top3")||nq.includes("eligible")||nq.includes("shortlist")||nq.includes("markets"));
+
+  if(polishScenario)return plnDepreciationScenarioAnswer();
+
+  const code=findCountryCode(q),industry=findIndustryTerm(q);
+
+  if(code&&industry&&(nq.includes("explain")||nq.includes("why")||nq.includes("market")||nq.includes("score")||nq.includes("rank")||nq.includes("tellme")||nq.includes("show"))){
+    const row=findMarket(code,industry);
+    if(row)return explainMarket(row);
+  }
+
+  if(nq.includes("allmarket")||nq.includes("everymarket")||nq.includes("112market")||nq.includes("all112")||nq.includes("marketdecisions")||nq.includes("decisionstatus")||nq.includes("whichmarketsshould")||nq.includes("whatshouldwedoforall"))
+    return allDecisionsAnswer();
+
+  if(nq.includes("growthled")||nq.includes("scaleled")||nq.includes("reachled")||nq.includes("sensitivity")||nq.includes("scenario")||nq.includes("whatif")||nq.includes("moreweighttogrowth")||nq.includes("moreweighttoscale")||nq.includes("moreweighttoreach"))
+    return scenarioAnswer(q);
+
+  if(nq.includes("topthree")||nq.includes("top3")||nq.includes("highestranked")||nq.includes("highestpriority")||nq.includes("showthetop")||nq.includes("prioritymarkets")||nq.includes("campaignshortlist")||nq.includes("campaign"))
+    return topThreeAnswer();
+
+  if(nq.includes("fx")||nq.includes("currency")||nq.includes("exchangerate")||nq.includes("depreciation")||nq.includes("weakcurrency")||nq.includes("currencyrisk"))
+    return code?explainFxCountry(code):fxAnswer();
+
+  if(code&&(nq.includes("why")||nq.includes("explain")||nq.includes("hold")||nq.includes("review")||nq.includes("country")||nq.includes("status")))
+    return explainFxCountry(code);
+
+  if(nq.includes("methodology")||nq.includes("howisthescore")||nq.includes("howdoyouscore")||nq.includes("weight")||nq.includes("whatdoesthescore")||nq.includes("scoring"))
+    return methodologyAnswer();
+
+  if(nq.includes("fastestgrowth")||nq.includes("highestgrowth")||nq.includes("growth")||nq.includes("export")||nq.includes("largest")||nq.includes("destination")||nq.includes("reach")||nq.includes("insight")||nq.includes("trend")||nq.includes("biggestmarket")||nq.includes("whichmarketshave"))
+    return insightsAnswer(q);
+
+  if(code&&industry){
+    const row=findMarket(code,industry);
+    if(row)return explainMarket(row);
+  }
+
+  if(nq.includes("hold")||nq.includes("review")){
+    const held=markets.filter(isHeld);
+    return"HUMAN REVIEW SUMMARY\n\n"+held.length+" of "+markets.length+" markets are currently held for human review.\n\n"+
+      (held.length?held.map(row=>marketName(row)+" | Score: "+(scoreOf(row)===null?"N/A":scoreOf(row).toFixed(2))).join("\n"):"No markets are currently held.")+
+      "\n\nA hold is a safeguard, not a permanent rejection.";
+  }
+
+  return"I can answer questions using the published NativExpo project data about:\n\n• The 112 country–industry markets and their decisions\n• Individual country–industry market scores\n• Export values, recent growth and destination reach\n• Priority scores and campaign rankings\n• FX review flags, freshness checks and country-level explanations\n• Growth-led, scale-led and reach-led scenarios\n• Hypothetical PLN depreciation and campaign reallocation\n\nI cannot reliably answer unrelated questions or make claims unsupported by the project data. Try: “Explain Poland Agriculture”, “Why is Romania on hold?”, “Are any FX rates stale?”, “Show the growth-led scenario” or “If PLN depreciates exceptionally, which three markets get the campaign slots?”";
+}
     root.querySelector("#na-launch").addEventListener("click",()=>{panel.style.display="flex";input.focus();if(!messages.children.length)add("Welcome. I use published NativExpo project data to explain market priorities, export trends, destination reach, FX checks and tested scenarios. This is a rule-based decision assistant, not a generative AI chatbot.");});
     root.querySelector("#na-close").addEventListener("click",()=>{panel.style.display="none";});
     root.querySelectorAll(".na-chip").forEach(button=>button.addEventListener("click",()=>{const question=button.textContent.trim();add(question,"user");add(answer(question));}));
