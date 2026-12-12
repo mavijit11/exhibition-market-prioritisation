@@ -492,7 +492,41 @@ select:focus-visible{
   .hero h1{font-size:40px}
   .hero-meta{gap:18px}
 }
-</style>
+/* GLOBAL TABLE READABILITY UPGRADE */
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th, table th{
+  font-size:12px !important;
+  color:#46564c !important;
+  font-weight:700;
+  letter-spacing:.8px;
+  padding:16px 13px !important;
+  line-height:1.5;
+}
+
+td, table td{
+  font-size:14px !important;
+  color:#303b34;
+  padding:17px 13px !important;
+  line-height:1.6;
+}
+
+td strong{
+  font-size:15px;
+  color:#183b32;
+}
+
+table tbody tr{
+  border-bottom:1px solid #e3e0d7;
+}
+
+table tbody tr:hover{
+  background:#f4f2e9;
+}
 </style>
 </head>
 
