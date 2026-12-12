@@ -1610,6 +1610,324 @@ footer strong{color:#F0D99D}
   .panel{padding:19px}
 }
 
+
+/* ==========================================
+   NATIVEXPO — LUXURY EXHIBITION-TECH DESIGN
+   Visual styling only
+========================================== */
+
+:root {
+  --navy: #10172F;
+  --navy2: #18264A;
+  --navy3: #293B68;
+  --violet: #7552D9;
+  --violet-light: #A58AF5;
+  --teal: #08B8B1;
+  --cyan: #65DCE1;
+  --pink: #DB579E;
+  --gold: #D2B477;
+  --gold-light: #F2DDA9;
+  --cream: #F3F5FC;
+  --paper: #FFFFFF;
+  --ink: #192644;
+  --muted: #697590;
+  --line: #E1E6F1;
+  --green: #16866C;
+  --amber: #C68A32;
+  --red: #C94F65;
+  --shadow: 0 15px 40px rgba(22,35,75,.09);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #F3F5FC;
+  color: var(--ink);
+  font-family: Inter, Arial, sans-serif;
+}
+
+.topbar {
+  background: linear-gradient(110deg, #10172F, #293B68);
+  border-bottom: 1px solid rgba(210,180,119,.35);
+  box-shadow: 0 8px 30px rgba(16,23,47,.2);
+}
+
+.brand {
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+.nav-links a {
+  color: #E8EAF5;
+  transition: color .2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold-light);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(110deg, rgba(10,18,43,.94), rgba(27,35,83,.77), rgba(62,34,105,.48)),
+    url("Global%20Exhibition%20Opportunity.png") center/cover no-repeat;
+  color: #fff;
+  min-height: 480px;
+}
+
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 82% 25%, rgba(8,184,177,.25), transparent 28%),
+    radial-gradient(circle at 15% 90%, rgba(117,82,217,.3), transparent 35%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  padding-top: 85px;
+  padding-bottom: 85px;
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -2px;
+  max-width: 900px;
+}
+
+.hero-copy {
+  color: #E2E7F5;
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 720px;
+}
+
+.hero-meta {
+  color: var(--gold-light);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.kpis {
+  gap: 18px;
+}
+
+.kpi {
+  background: #fff;
+  border: 1px solid #E5E8F2;
+  border-radius: 17px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.kpi:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px rgba(22,35,75,.14);
+}
+
+.kpi:nth-child(4n+1) { border-top: 4px solid var(--violet); }
+.kpi:nth-child(4n+2) { border-top: 4px solid var(--teal); }
+.kpi:nth-child(4n+3) { border-top: 4px solid var(--pink); }
+.kpi:nth-child(4n+4) { border-top: 4px solid var(--gold); }
+
+.kpi strong,
+.kpi .value {
+  color: var(--navy);
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #E3E7F1;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 25px;
+}
+
+.panel h2,
+.panel h3 {
+  color: var(--navy);
+}
+
+.pill {
+  border-radius: 30px;
+  font-weight: 700;
+}
+
+.filters {
+  background: #F7F8FC;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.detail-card {
+  background: linear-gradient(135deg, #fff, #F5F3FF);
+  border: 1px solid #E5DFFA;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(75,55,145,.08);
+}
+
+.metric {
+  background: #F7F8FC;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+thead th {
+  background: #202D50;
+  color: #fff;
+  padding: 14px 12px;
+  font-size: 12px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+tbody td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #E9ECF4;
+  color: #26324E;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F8FC;
+}
+
+tbody tr:hover {
+  background: #F0EDFF;
+}
+
+.dark-section {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(117,82,217,.22), transparent 30%),
+    linear-gradient(135deg, #10172F, #202D50);
+  color: #fff;
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.dark-section h2,
+.dark-section h3 {
+  color: #fff;
+}
+
+.dark-section p {
+  color: #D9E0F2;
+}
+
+.fx-card {
+  background: linear-gradient(145deg, #263967, #18264A);
+  color: #fff;
+  border: 1px solid rgba(165,138,245,.35);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.15);
+}
+
+.fx-card strong,
+.fx-card h3 {
+  color: var(--gold-light);
+}
+
+.scenario-controls {
+  background: linear-gradient(135deg, #F0EDFF, #E8FAF9);
+  border: 1px solid #DCD8F4;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.scenario-result {
+  background: linear-gradient(125deg, #202D50, #493A83);
+  color: #fff;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 12px 30px rgba(60,45,120,.2);
+}
+
+.scenario-result h3,
+.scenario-result strong {
+  color: var(--gold-light);
+}
+
+.method-card {
+  background: #fff;
+  border: 1px solid #E2E6F0;
+  border-left: 4px solid var(--violet);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 22px rgba(22,35,75,.06);
+}
+
+.method-card:nth-child(3n+2) {
+  border-left-color: var(--teal);
+}
+
+.method-card:nth-child(3n+3) {
+  border-left-color: var(--pink);
+}
+
+.method-note {
+  background: #F0EDFF;
+  border: 1px solid #DDD5FA;
+  border-radius: 12px;
+  padding: 16px;
+  color: #3F3475;
+}
+
+button,
+.btn {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+button:hover,
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(65,55,130,.18);
+}
+
+footer {
+  background: linear-gradient(110deg, #10172F, #293B68);
+  color: #E8EAF5;
+  border-top: 3px solid var(--gold);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 390px;
+  }
+
+  .hero-inner {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  .dark-section {
+    padding: 20px;
+  }
+}
+
 </style>
 </head>
 
