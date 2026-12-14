@@ -337,6 +337,7 @@
       }
 
 console.info("NativExpo AI response:", result);
+console.info("NativExpo source tabs:", result.source_tabs);
 
     } catch (error) {
       console.error("NativExpo AI request failed:", error);
