@@ -336,11 +336,7 @@
         statusLine.textContent = "OpenAI response received successfully";
       }
 
-      console.info("NativExpo AI response:", {
-        model: result.model,
-        data_loaded: result.data_loaded,
-        generated_at: result.generated_at
-      });
+console.info("NativExpo AI response:", result);
 
     } catch (error) {
       console.error("NativExpo AI request failed:", error);
